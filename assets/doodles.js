@@ -4,8 +4,6 @@
   // picks what/where/when, CSS (style.css, .doodle) does the drawing and
   // fading. Each path uses pathLength="1" so the stroke-dash "draw on"
   // animation works regardless of the path's real length.
-  var layer = document.querySelector('.doodle-bg-inner');
-  if (!layer) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   // Marina City tower: rounded top plus rows of scalloped balconies.
@@ -165,112 +163,128 @@
   var NAMES = Object.keys(DOODLES);
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
-  var DRAW_MS = 2200;   // ~ stroke stagger (55% of this) + the 1s per-stroke draw in style.css
-  var HOLD_MS = 2600;
-  var FADE_MS = 900;    // matches .doodle.is-leaving transition
-  var MIN_GAP = 900, MAX_GAP = 2000;
-  var MAX_LIVE = 4;
-  var BIG_CHANCE = .2;  // share of doodles drawn large (and fainter) for depth
+  // sectionId: doodles only draw while that section is the active one.
+  // local: a small box (the Contact card) -- small, two at most (one drawing while the last fades), anywhere inside it.
+  function run(layer, sectionId, local){
 
-  var live = [];        // {el, x, y, size}
-  var lastName = null;
-  var timer = null;
+    var DRAW_MS = 2200;   // ~ stroke stagger (55% of this) + the 1s per-stroke draw in style.css
+    var HOLD_MS = 0;       // no hold: the fade starts the moment the sketch finishes
+    var FADE_MS = 3600;   // matches .doodle.is-leaving transition (slow fade)
+    var MIN_GAP = local ? DRAW_MS : 900, MAX_GAP = local ? DRAW_MS + 600 : 2000;  // contact box: next one starts just as the last finishes drawing
+    var MAX_LIVE = local ? 2 : 4;
+    var BIG_CHANCE = local ? 0 : .2;  // share of doodles drawn large (and fainter) for depth
 
-  function isActive(){
-    return document.body.getAttribute('data-active-section') === 'experience' && !document.hidden;
-  }
+    var live = [];        // {el, x, y, size}
+    var lastName = null;
+    var timer = null;
 
-  function pickName(){
-    var n;
-    do { n = NAMES[Math.floor(Math.random() * NAMES.length)]; } while (n === lastName && NAMES.length > 1);
-    lastName = n;
-    return n;
-  }
+    function isActive(){
+      return document.body.getAttribute('data-active-section') === sectionId && !document.hidden && layer.clientWidth > 0;
+    }
 
-  // Prefer the side gutters beside the 920px content column when they're
-  // wide enough; otherwise anywhere (doodles are faint enough to sit under
-  // text). Retries a few times to avoid landing on a doodle already showing.
-  function pickSpot(size){
-    var w = layer.clientWidth, h = layer.clientHeight;
-    var gutter = (w - 920) / 2;
-    var top = 80, bottom = h - size - 24;
-    var best = null;
-    for (var tries = 0; tries < 12; tries++){
-      var x;
-      if (gutter >= size + 32){
-        var left = Math.random() < .5;
-        x = left ? 16 + Math.random() * (gutter - size - 32)
-                 : w - gutter + 16 + Math.random() * (gutter - size - 32);
-      } else {
-        x = 16 + Math.random() * Math.max(0, w - size - 32);
+    function pickName(){
+      var n;
+      do { n = NAMES[Math.floor(Math.random() * NAMES.length)]; } while (n === lastName && NAMES.length > 1);
+      lastName = n;
+      return n;
+    }
+
+    // Prefer the side gutters beside the 920px content column when they're
+    // wide enough; otherwise anywhere (doodles are faint enough to sit under
+    // text). Retries a few times to avoid landing on a doodle already showing.
+    function pickSpot(size){
+      var w = layer.clientWidth, h = layer.clientHeight;
+      if (local) return {x: Math.random() * Math.max(0, w - size), y: Math.random() * Math.max(0, h - size)};
+      var gutter = (w - 920) / 2;
+      // The layer spans the whole (tall) section; only draw in the part on screen.
+      var r = layer.getBoundingClientRect();
+      var navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 0;
+      var top = Math.max(0, navH - r.top) + 80;
+      var bottom = Math.min(h, window.innerHeight - r.top) - size - 24;
+      var best = null;
+      for (var tries = 0; tries < 12; tries++){
+        var x;
+        if (gutter >= size + 32){
+          var left = Math.random() < .5;
+          x = left ? 16 + Math.random() * (gutter - size - 32)
+                   : w - gutter + 16 + Math.random() * (gutter - size - 32);
+        } else {
+          x = 16 + Math.random() * Math.max(0, w - size - 32);
+        }
+        var y = top + Math.random() * Math.max(0, bottom - top);
+        var clear = live.every(function(d){
+          return Math.hypot(d.x - x, d.y - y) > (d.size + size) * .75;
+        });
+        best = {x:x, y:y};
+        if (clear) break;
       }
-      var y = top + Math.random() * Math.max(0, bottom - top);
-      var clear = live.every(function(d){
-        return Math.hypot(d.x - x, d.y - y) > (d.size + size) * .75;
+      return best;
+    }
+
+    function spawn(){
+      var name = pickName();
+      var big = Math.random() < BIG_CHANCE;
+      var size = big ? 170 + Math.round(Math.random() * 50) : 70 + Math.round(Math.random() * 45);
+      if (local) size = Math.min(size, layer.clientWidth - 8, layer.clientHeight - 8);
+      var spot = pickSpot(size);
+      var tilt = (Math.random() * 16 - 8).toFixed(1);
+
+      var svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 120 120');
+      svg.setAttribute('class', big ? 'doodle doodle--big' : 'doodle');
+      // Stroke width is in viewBox units, so scale it inversely with size to
+      // keep the on-screen pen line about the same weight on every doodle.
+      svg.style.cssText = 'left:' + spot.x + 'px; top:' + spot.y + 'px; width:' + size +
+        'px; height:' + size + 'px; transform:rotate(' + tilt + 'deg);' +
+        '--doodle-stroke:' + (2.4 * 120 / size).toFixed(2) + ';';
+
+      var paths = DOODLES[name];
+      var g = document.createElementNS(SVG_NS, 'g');
+      g.setAttribute('filter', 'url(#doodle-wobble)');
+      paths.forEach(function(d, i){
+        var p = document.createElementNS(SVG_NS, 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('pathLength', '1');
+        // Stroke-by-stroke, like a pen: later strokes start before earlier
+        // ones finish so it reads as one continuous sketch.
+        p.style.animationDelay = (i * (DRAW_MS * .55 / paths.length)) + 'ms';
+        g.appendChild(p);
       });
-      best = {x:x, y:y};
-      if (clear) break;
-    }
-    return best;
-  }
+      svg.appendChild(g);
+      layer.appendChild(svg);
 
-  function spawn(){
-    var name = pickName();
-    var big = Math.random() < BIG_CHANCE;
-    var size = big ? 170 + Math.round(Math.random() * 50) : 70 + Math.round(Math.random() * 45);
-    var spot = pickSpot(size);
-    var tilt = (Math.random() * 16 - 8).toFixed(1);
+      var entry = {el:svg, x:spot.x, y:spot.y, size:size};
+      live.push(entry);
 
-    var svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('viewBox', '0 0 120 120');
-    svg.setAttribute('class', big ? 'doodle doodle--big' : 'doodle');
-    // Stroke width is in viewBox units, so scale it inversely with size to
-    // keep the on-screen pen line about the same weight on every doodle.
-    svg.style.cssText = 'left:' + spot.x + 'px; top:' + spot.y + 'px; width:' + size +
-      'px; height:' + size + 'px; transform:rotate(' + tilt + 'deg);' +
-      '--doodle-stroke:' + (2.4 * 120 / size).toFixed(2) + ';';
-
-    var paths = DOODLES[name];
-    var g = document.createElementNS(SVG_NS, 'g');
-    g.setAttribute('filter', 'url(#doodle-wobble)');
-    paths.forEach(function(d, i){
-      var p = document.createElementNS(SVG_NS, 'path');
-      p.setAttribute('d', d);
-      p.setAttribute('pathLength', '1');
-      // Stroke-by-stroke, like a pen: later strokes start before earlier
-      // ones finish so it reads as one continuous sketch.
-      p.style.animationDelay = (i * (DRAW_MS * .55 / paths.length)) + 'ms';
-      g.appendChild(p);
-    });
-    svg.appendChild(g);
-    layer.appendChild(svg);
-
-    var entry = {el:svg, x:spot.x, y:spot.y, size:size};
-    live.push(entry);
-
-    setTimeout(function(){
-      svg.classList.add('is-leaving');
       setTimeout(function(){
-        svg.remove();
-        live = live.filter(function(d){ return d !== entry; });
-      }, FADE_MS);
-    }, DRAW_MS + HOLD_MS);
-  }
-
-  function tick(){
-    if (isActive() && live.length < MAX_LIVE) spawn();
-    timer = setTimeout(tick, MIN_GAP + Math.random() * (MAX_GAP - MIN_GAP));
-  }
-
-  // Start one right away when the section is arrived at, instead of making
-  // the visitor wait out a full gap on an empty background.
-  new MutationObserver(function(){
-    if (isActive() && !live.length){
-      clearTimeout(timer);
-      spawn();
-      tick();
+        svg.classList.add('is-leaving');
+        setTimeout(function(){
+          svg.remove();
+          live = live.filter(function(d){ return d !== entry; });
+        }, FADE_MS);
+      }, DRAW_MS + HOLD_MS);
     }
-  }).observe(document.body, {attributes:true, attributeFilter:['data-active-section']});
 
-  tick();
+    function tick(){
+      if (isActive() && live.length < MAX_LIVE) spawn();
+      timer = setTimeout(tick, MIN_GAP + Math.random() * (MAX_GAP - MIN_GAP));
+    }
+
+    // Start one right away when the section is arrived at, instead of making
+    // the visitor wait out a full gap on an empty background.
+    new MutationObserver(function(){
+      if (isActive() && !live.length){
+        clearTimeout(timer);
+        spawn();
+        tick();
+      }
+    }).observe(document.body, {attributes:true, attributeFilter:['data-active-section']});
+
+    tick();
+  }
+
+  var bg = document.querySelector('.doodle-bg-inner');
+  if (bg) run(bg, 'experience', false);
+  var slot = document.querySelector('.contact-doodle');
+  if (slot) run(slot, 'contact', true);
 })();

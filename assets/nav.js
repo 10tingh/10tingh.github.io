@@ -20,3 +20,22 @@
     if (e.key === 'Escape') setOpen(false);
   });
 })();
+
+// Split the name into letters so CSS can give each one its own color on hover.
+(function(){
+  var mark = document.querySelector('.navbar-mark');
+  if (!mark) return;
+  var text = mark.textContent.trim();
+  mark.setAttribute('aria-label', text);
+  mark.textContent = '';
+  var n = 0;
+  text.split('').forEach(function(ch){
+    if (ch === ' ') { mark.appendChild(document.createTextNode(' ')); return; }
+    var s = document.createElement('span');
+    s.className = 'ch';
+    s.setAttribute('aria-hidden', 'true');
+    s.style.setProperty('--i', n++);
+    s.textContent = ch;
+    mark.appendChild(s);
+  });
+})();

@@ -23,18 +23,21 @@
 
 *{box-sizing:border-box;}
 html{-webkit-text-size-adjust:100%;}
-html, body{height:100%;}
+html{scroll-padding-top:var(--nav-h);}
 body{
   margin:0;
-  overflow:hidden;
+  padding-top:var(--nav-h);
+  overflow-x:hidden;
   background:var(--paper);
   color:var(--ink);
   font-family:var(--f-body);
   font-size:16px;
   line-height:1.6;
 }
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth;}
+}
 @media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto;}
   *{animation-duration:.001ms !important; transition-duration:.001ms !important;}
 }
 
@@ -70,6 +73,24 @@ body[data-active-section="experience"] .scroll-progress-bar{background:var(--gol
   font-family:var(--f-display); font-weight:700; font-size:1.05rem; letter-spacing:.01em;
   text-decoration:none; color:var(--ink); border-bottom:1px solid transparent;
 }
+.navbar-mark{transition:border-color .2s ease;}
+.navbar-mark:hover, .navbar-mark:focus-visible{border-bottom-color:var(--rust);}
+/* Hover: each letter holds its own color (brown, gold, rust, cream) and the
+   colors rotate through the letters in lockstep, like the photo's stacked
+   bands. Letter i starts i quarter-cycles into the loop. */
+.navbar-mark .ch{display:inline-block;}
+.navbar-mark:hover .ch, .navbar-mark:focus-visible .ch{
+  animation:ch-cycle 2.4s linear infinite; animation-delay:calc(var(--i) * -0.6s);
+}
+@keyframes ch-cycle{
+  0%, 100%{color:#33210F;}
+  25%{color:#D69A3C;}
+  50%{color:#B84A28;}
+  75%{color:#F1E1BF;}
+}
+@media (prefers-reduced-motion: reduce){
+  .navbar-mark:hover .ch, .navbar-mark:focus-visible .ch{animation:none; color:var(--rust-dark);}
+}
 .navbar-mark.active{border-bottom-color:var(--rust);}
 .navbar-nav{
   display:flex; gap:18px; flex-wrap:wrap;
@@ -104,34 +125,19 @@ body[data-active-section="experience"] .scroll-progress-bar{background:var(--gol
 .navbar-nav a:hover, .navbar-nav a:focus-visible{color:var(--rust-dark); border-bottom-color:var(--rust);}
 .navbar-nav a.active{color:var(--rust-dark); border-bottom-color:var(--rust); font-weight:700;}
 
-/* ---------- custom-paged sections ---------- */
-/* Paging is driven entirely by assets/scrollpage.js (wheel/keyboard/touch),
-   not native scroll-snap -- that's what lets the progress bar be the exact,
-   guaranteed trigger for advancing, and lets forward/backward have
-   different effort. .pages-track is translated by JS in whole --page-h
-   increments; .scrollport just clips whatever isn't the current page. */
+/* ---------- page sections ---------- */
+/* Normal document scroll. assets/scrollspy.js only sets --nav-h and --page-h
+   (visible viewport height); the fixed-height ambient backdrops size off it. */
 :root{ --nav-h:64px; --page-h:100vh; }
-.scrollport{
-  position:fixed; top:var(--nav-h); left:0; right:0; bottom:0;
-  overflow:hidden;
-}
-.pages-track{
-  transition:transform .7s cubic-bezier(.22,.61,.36,1);
-  will-change:transform;
-}
 .page{
   position:relative;
-  height:var(--page-h);
+  min-height:var(--page-h);
   display:flex;
-  overflow-y:auto;
 }
 .page-inner{
   width:100%; max-width:920px; margin:auto; padding:56px 28px;
   position:relative; z-index:1;
-  opacity:0; transform:translateY(28px);
-  transition:opacity .6s ease, transform .6s ease;
 }
-.page-inner.is-visible{opacity:1; transform:translateY(0);}
 
 /* ---------- hero ---------- */
 .hero{overflow-x:hidden;}
@@ -160,9 +166,7 @@ body[data-active-section="experience"] .scroll-progress-bar{background:var(--gol
   border:1px solid transparent;
 }
 .btn-primary{background:var(--rust); color:#fff;}
-.btn-primary:hover, .btn-primary:focus-visible{background:var(--rust-dark);}
 .btn-outline{border-color:var(--line); color:var(--ink);}
-.btn-outline:hover, .btn-outline:focus-visible{border-color:var(--rust-dark); color:var(--rust-dark);}
 
 .hero-meta{
   margin-top:36px; display:flex; gap:28px; flex-wrap:wrap;
@@ -185,26 +189,18 @@ body[data-active-section="experience"] .scroll-progress-bar{background:var(--gol
 }
 
 /* ---------- section scaffolding ---------- */
-.section-head{display:grid; grid-template-columns:auto 1fr; gap:20px 26px; align-items:baseline; margin-bottom:34px;}
-.section-num{
-  font-family:var(--f-display); font-weight:600; font-style:italic;
-  font-size:clamp(2.6rem, 6vw, 4.2rem); color:var(--rust); opacity:.24; line-height:1;
+.section-headline{
+  font-family:var(--f-display); font-weight:900; line-height:1; letter-spacing:-.02em;
+  font-size:clamp(2.2rem, 5.4vw, 4rem); text-wrap:balance; margin-bottom:36px;
 }
-.section-title-group .kicker{
-  font-family:var(--f-mono); font-size:.72rem; letter-spacing:.14em;
-  text-transform:uppercase; color:var(--rust-dark); display:block; margin-bottom:6px;
-}
-.section-title-group h2{font-family:var(--f-display); font-weight:600; font-size:clamp(1.7rem, 4vw, 2.5rem);}
 .section-intro{max-width:64ch; font-size:1.05rem; color:var(--ink-soft); margin-bottom:30px;}
 .section-intro strong{color:var(--ink);}
 
 /* ---------- off the clock ---------- */
-.offclock{margin-top:36px; padding-top:28px; border-top:1px solid var(--line-soft);}
-.offclock-kicker{
+.about-label{
   font-family:var(--f-mono); font-size:.72rem; letter-spacing:.14em;
   text-transform:uppercase; color:var(--rust-dark); display:block; margin-bottom:10px;
 }
-.offclock .section-intro{margin-bottom:0;}
 
 /* ---------- experience: inverted dark panel ---------- */
 /* Brick (--rust-dark) is the brand doc's designated dark-panel color
@@ -212,21 +208,21 @@ body[data-active-section="experience"] .scroll-progress-bar{background:var(--gol
    in the existing palette, so section-scoped overrides swap every text
    color for a light-on-dark equivalent rather than introducing new ones. */
 #experience{background:var(--rust-dark); color:#fff;}
-#experience .section-num{color:var(--gold); opacity:.32;}
-#experience .kicker{color:var(--gold);}
-#experience .section-title-group h2{color:#fff;}
+#experience .section-headline{color:#fff;}
 #experience .section-intro{color:rgba(255,255,255,.75);}
 #experience .role-when{color:rgba(255,255,255,.55);}
 #experience .role-title{color:#fff;}
 #experience .role-org{color:var(--gold);}
+.role-cta{margin:12px 0 0; font-size:.98rem; color:rgba(255,255,255,.78);}
+.role-cta a{color:var(--gold); font-weight:700; text-underline-offset:3px;}
+.role-cta a:hover, .role-cta a:focus-visible{color:#fff;}
 #experience .role-desc{color:rgba(255,255,255,.78);}
 #experience .role{border-top-color:rgba(255,255,255,.16);}
 
-/* Chicago doodles (assets/doodles.js). Same sticky zero-height wrapper as
-   .lava-bg so the layer stays pinned while the timeline scrolls. */
-.doodle-bg{position:sticky; top:0; height:0; overflow:visible; z-index:0; pointer-events:none;}
-.doodle-bg-inner{position:absolute; top:0; left:0; width:100vw; height:var(--page-h); overflow:hidden;}
-.doodle{position:absolute; overflow:visible; opacity:.42; transition:opacity .9s ease;}
+/* Chicago doodles (assets/doodles.js). Fills the Experience section and scrolls with it. */
+.doodle-bg{position:absolute; inset:0; overflow:hidden; z-index:0; pointer-events:none;}
+.doodle-bg-inner{position:absolute; inset:0; overflow:hidden;}
+.doodle{position:absolute; overflow:visible; opacity:.42; transition:opacity 3.6s ease;}
 .doodle--big{opacity:.22;}
 .doodle.is-leaving{opacity:0;}
 .doodle path{
@@ -279,223 +275,219 @@ body[data-active-section="experience"] .scroll-progress-bar{background:var(--gol
 .role:has(.role-trigger[aria-expanded="true"]) .role-panel{grid-template-rows:1fr;}
 @media (max-width:640px){ .role{grid-template-columns:1fr; gap:6px;} }
 
-/* ---------- work: case study carousel ---------- */
-/* One case study per slide (see the shared carousel mechanics above), all
-   sharing the same gradient treatment (gold -> rust -> brick) this section
-   used for its old single "coming soon" panel, so the carousel reads as
-   one consistent set even though only one card is a live link today. A
-   built case study's whole slide is a link to its standalone page, with a
-   teaser and CTA; an unbuilt one is the same card shape with a
-   "Coming soon" badge in the same bottom-of-card slot instead. */
-.work-card{
-  position:relative;
-  display:flex; flex-direction:column; gap:10px; text-decoration:none;
-  background:linear-gradient(135deg, var(--gold) 0%, var(--rust) 55%, var(--rust-dark) 100%);
-  color:#fff; padding:28px 32px; border:1px solid transparent;
-  min-height:220px; transition:box-shadow .2s ease;
+/* ---------- work: case study grid ---------- */
+/* Each tile is the case study's own screenshot over a one-line result. On
+   hover the screenshot lifts off three bands (cream, gold, rust) that cycle,
+   the same effect as the About photo (see the @property setup there). */
+.work-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:60px 52px;}
+.work-tile{display:flex; flex-direction:column; gap:8px; text-decoration:none; color:var(--ink);}
+.work-tile:focus-visible{outline:2px solid var(--rust); outline-offset:8px;}
+.work-tile-img{
+  display:block; aspect-ratio:16/10; overflow:hidden; background:var(--paper-3);
+  border:1px solid var(--line-soft);
+  /* Rests lifted off a color block, like the About photo; the block's color is set by product type below. */
+  transform:translate(-8px,-8px);
+  --o1:8px; --o2:8px; --o3:8px;
+  box-shadow:var(--o1) var(--o1) 0 var(--c1), var(--o2) var(--o2) 0 var(--c2), var(--o3) var(--o3) 0 var(--c3);
+  transition:transform .35s cubic-bezier(.22,.61,.36,1), --o1 .35s cubic-bezier(.22,.61,.36,1),
+             --o2 .35s cubic-bezier(.22,.61,.36,1), --o3 .35s cubic-bezier(.22,.61,.36,1);
 }
-a.work-card:hover, a.work-card:focus-visible{box-shadow:var(--shadow-sm);}
-.work-card-company{
-  font-family:var(--f-mono); font-size:.72rem; color:rgba(255,255,255,.85); letter-spacing:.08em;
-  text-transform:uppercase;
-  padding-right:52px; /* keep the company name clear of the date badge */
+/* Under-layer color by product type: B2B rust, Apps & tools gold, Websites cream.
+   Hover still fans out and cycles all three. */
+.work-tile[data-group="b2b"] .work-tile-img{--c1:#B84A28; --c2:#B84A28; --c3:#B84A28;}
+.work-tile[data-group="apps"] .work-tile-img{--c1:#D69A3C; --c2:#D69A3C; --c3:#D69A3C;}
+.work-tile[data-group="websites"] .work-tile-img{--c1:#F1E1BF; --c2:#F1E1BF; --c3:#F1E1BF;}
+.work-tile-img img{display:block; width:100%; height:100%; object-fit:cover; object-position:top left;}
+.work-tile--phone .work-tile-img{background:linear-gradient(135deg, var(--gold), var(--rust));}
+.work-tile--phone .work-tile-img img{object-fit:contain; object-position:center; padding:14px;}
+.work-tile-meta{
+  margin-top:12px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--rust-dark);
 }
-.work-card-date{
-  position:absolute; top:28px; right:32px;
-  font-family:var(--f-mono); font-size:.72rem; letter-spacing:.06em;
-  color:rgba(255,255,255,.75);
+.work-tile h3{
+  font-family:var(--f-display); font-weight:600; font-size:1.35rem; line-height:1.2;
+  color:var(--ink); text-wrap:balance;
 }
-.work-card h3{font-family:var(--f-display); font-size:1.3rem; font-weight:600; color:#fff;}
-.work-card p{color:rgba(255,255,255,.88); font-size:.95rem;}
-.work-card-tags{display:flex; flex-wrap:wrap; gap:8px;}
-.work-card-tag{
-  font-family:var(--f-mono); font-size:.66rem; letter-spacing:.04em; text-transform:uppercase;
-  color:#fff; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35);
-  padding:4px 10px; border-radius:var(--radius-pill);
+.work-tile-cta{
+  margin-top:2px; font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em;
+  text-transform:uppercase; font-weight:700; color:var(--rust-dark);
+  text-decoration:underline 2px transparent; text-underline-offset:5px;
+  transition:color .2s ease, text-decoration-color .2s ease;
 }
-.work-card-cta{
-  margin-top:auto; padding-top:14px; font-family:var(--f-mono); font-size:.72rem;
-  letter-spacing:.08em; text-transform:uppercase; color:#fff; font-weight:700;
-}
-.work-soon-note{
-  align-self:flex-start; margin-top:auto; padding-top:14px;
-  font-family:var(--f-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
-  color:rgba(255,255,255,.65); font-weight:700; font-style:italic;
-}
-
-/* ---------- about: lava-lamp ambient background ---------- */
-/* A zero-height sticky wrapper is the standard trick for a background
-   layer that stays pinned to the top of a scrolling container without
-   consuming layout space or pushing content down -- necessary here since
-   #about's own content can outgrow one viewport and scroll internally. */
-.lava-bg{
-  position:sticky; top:0; height:0; overflow:visible; z-index:0; pointer-events:none;
-}
-.lava-bg-inner{
-  /* .page is a flex container, so the zero-content .lava-bg sticky wrapper
-     shrinks to width:0 as a flex item and sits flush at .page's left edge.
-     "left:0" is a literal offset (unaffected by the collapsed parent
-     width), so anchoring there and sizing off the viewport instead of the
-     parent avoids depending on that collapsed width. */
-  position:absolute; top:0; left:0; width:100vw; height:var(--page-h); overflow:hidden;
-}
-.lava-blob{
-  position:absolute; bottom:-25%; border-radius:50%; filter:blur(7px); opacity:0;
-  animation-name:lava-rise; animation-timing-function:ease-in-out; animation-iteration-count:infinite;
-}
-@keyframes lava-rise{
-  /* translateY here must scale off the section's own height (--page-h),
-     not a percentage of the blob's own small size (the default meaning of
-     a % in transform) -- that was the bug: on a tall viewport the rise
-     never covered the real distance from "just below the fold" back up
-     through the visible area. border-radius cycles through asymmetric
-     8-value shapes (each corner's h/v radius set independently) so the
-     browser interpolates a genuine liquid morph between them, rather than
-     a fixed circle just moving and scaling. */
-  0%{ transform:translate(0,0) scale(.85); opacity:0; border-radius:50%; }
-  10%{ opacity:.16; border-radius:58% 42% 38% 62% / 55% 35% 65% 45%; }
-  30%{ transform:translate(24px, calc(var(--page-h) * -0.35)) scale(1.05); border-radius:42% 58% 65% 35% / 48% 62% 38% 52%; }
-  55%{ transform:translate(-18px, calc(var(--page-h) * -0.65)) scale(.95); border-radius:65% 35% 50% 50% / 40% 55% 45% 60%; }
-  80%{ transform:translate(14px, calc(var(--page-h) * -0.95)) scale(1.08); opacity:.14; border-radius:38% 62% 55% 45% / 60% 40% 60% 40%; }
-  100%{ transform:translate(0, calc(var(--page-h) * -1.3)) scale(.8); opacity:0; border-radius:50%; }
-}
-.lava-blob--1{left:2%;  width:255px; height:255px; background:var(--gold);     animation-duration:27s; animation-delay:-2s;}
-.lava-blob--2{left:19%; width:165px; height:165px; background:var(--rust);     animation-duration:21s; animation-delay:-9s;}
-.lava-blob--3{left:37%; width:300px; height:300px; background:var(--paper-3); animation-duration:32s; animation-delay:-17s;}
-.lava-blob--4{left:56%; width:195px; height:195px; background:var(--rust-dark); animation-duration:24s; animation-delay:-4s;}
-.lava-blob--5{left:74%; width:233px; height:233px; background:var(--gold);     animation-duration:29s; animation-delay:-21s;}
-.lava-blob--6{left:90%; width:150px; height:150px; background:var(--rust);     animation-duration:19s; animation-delay:-11s;}
-
-/* Two of the six blobs get a "budding" child bubble: it sits hidden inside
-   the parent, then partway through the rise it separates and keeps
-   climbing on its own path while the parent settles back to round --
-   real lava lamps do this occasionally, not on every bubble every cycle,
-   so only --2 and --5 get it. animation-duration/delay:inherit locks the
-   child's split moment to that specific parent's own cycle. */
-.lava-blob--2::after, .lava-blob--5::after{
-  content:""; position:absolute; left:22%; top:8%; width:52%; height:52%;
-  border-radius:50%; background:inherit; filter:inherit;
-  animation-name:lava-split; animation-timing-function:ease-in-out; animation-iteration-count:infinite;
-  animation-duration:inherit; animation-delay:inherit;
-}
-@keyframes lava-split{
-  0%, 45%{ opacity:0; transform:translate(0,0) scale(.25); border-radius:50%; }
-  50%{ opacity:.85; transform:translate(8%,-18%) scale(.6); border-radius:56% 44% 40% 60% / 50% 55% 45% 50%; }
-  70%{ opacity:.75; transform:translate(-14%,-70%) scale(.8); border-radius:44% 56% 60% 40% / 55% 45% 50% 50%; }
-  100%{ opacity:0; transform:translate(18%,-150%) scale(.5); border-radius:50%; }
+.work-tile-cta span{display:inline-block; transition:transform .25s cubic-bezier(.22,.61,.36,1);}
+/* CTA state: text goes rust with a gold underline and the arrow slides right. */
+.work-tile:hover .work-tile-cta, .work-tile:focus-visible .work-tile-cta{color:var(--rust); text-decoration-color:var(--gold);}
+.work-tile:hover .work-tile-cta span, .work-tile:focus-visible .work-tile-cta span{transform:translateX(6px);}
+@media (hover:hover){
+  .work-tile:hover .work-tile-img{
+    --o1:8px; --o2:16px; --o3:24px;
+    animation:band-cycle 3s linear infinite;
+  }
 }
 @media (prefers-reduced-motion: reduce){
-  .lava-blob--2::after, .lava-blob--5::after{animation:none; opacity:0;}
-  .lava-blob{animation:none; opacity:.14; bottom:auto; top:20%;}
+  .work-tile:hover .work-tile-img{animation:none; --c1:#F1E1BF; --c2:#D69A3C; --c3:#B84A28;}
+}
+/* Filters + "See more" (assets/work.js). Tiles hidden by the script use the hidden attribute. */
+/* Filters and "See more" are plain text links; the stacked-band hover is shared (see above). */
+.work-filters{display:flex; flex-wrap:wrap; gap:10px 32px; margin:0 0 48px;}
+.work-pill, .work-more-link{
+  background:none; border:none; padding:0 0 4px; cursor:pointer;
+  font-family:var(--f-mono); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft);
+}
+.work-pill{border-bottom:2px solid transparent;}
+.work-pill[aria-pressed="true"]{color:var(--rust-dark); border-bottom-color:var(--rust); font-weight:700;}
+.work-pill-count{opacity:.55; font-weight:400;}
+.work-more-link{color:var(--rust-dark); font-weight:700;}
+.work-more-link::after{content:" \2193";}
+/* AI tag, top right of a tile's image. */
+.work-tile-img{position:relative;}
+.work-tag{
+  position:absolute; top:12px; right:12px; z-index:1;
+  font-family:var(--f-mono); font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; font-weight:700;
+  color:#fff; background:var(--rust); padding:5px 10px; border-radius:var(--radius-pill);
+}
+.work-tile[hidden], .work-more-wrap[hidden]{display:none;}
+.work-tile{animation:work-in .45s cubic-bezier(.22,.61,.36,1);}
+@keyframes work-in{from{opacity:0; transform:translateY(12px);}}
+.work-more-wrap{text-align:center; margin-top:52px;}
+@media (max-width:700px){
+  .work-grid{grid-template-columns:1fr; gap:44px;}
+  /* Pills scroll sideways in one line; padding leaves room for the hover bands. */
+  .work-filters{flex-wrap:nowrap; overflow-x:auto; margin:0 -28px 36px; padding:6px 28px 14px; scrollbar-width:none;}
+  .work-pill{flex:none;}
 }
 
-/* ---------- #work backdrop ---------- */
-/* Same sticky zero-height wrapper trick as .lava-bg (see the note there on
-   why the inner layer anchors at left:0 and sizes off 100vw). Each slot
-   holds a faded, tilted screenshot of the matching case study that fades
-   in when its card is the active carousel slide. */
-.work-bg{
-  position:sticky; top:0; height:0; overflow:visible; z-index:0; pointer-events:none;
+/* ---------- about ---------- */
+.about-intro{display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:48px; align-items:start; margin:0 0 56px;}
+.about-headline{
+  font-family:var(--f-display); font-weight:900; line-height:.98; letter-spacing:-.02em;
+  font-size:clamp(2.8rem, 7.4vw, 5.6rem); text-wrap:balance; margin-bottom:44px;
 }
-.work-bg-inner{
-  position:absolute; top:0; left:0; width:100vw; height:var(--page-h); overflow:hidden;
+.about-standfirst{
+  font-size:1.3rem; line-height:1.4; color:var(--ink); margin-bottom:1.2em;
+  border-left:4px solid var(--rust); padding-left:20px;
 }
-.work-bg-slide{
-  position:absolute; inset:0; opacity:0; transition:opacity .8s ease;
+/* Photo rests lifted off a cream block (the hero wave's lightest band). On hover
+   two more bands (gold, rust) fan out behind it and the three colors cycle.
+   Registered properties let the offsets ease and the colors blend. */
+@property --c1{syntax:"<color>"; inherits:false; initial-value:#F1E1BF;}
+@property --c2{syntax:"<color>"; inherits:false; initial-value:#F1E1BF;}
+@property --c3{syntax:"<color>"; inherits:false; initial-value:#F1E1BF;}
+@property --o1{syntax:"<length>"; inherits:false; initial-value:8px;}
+@property --o2{syntax:"<length>"; inherits:false; initial-value:8px;}
+@property --o3{syntax:"<length>"; inherits:false; initial-value:8px;}
+.about-photo{
+  display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 20%;
+  transform:translate(-8px,-8px);
+  box-shadow:var(--o1) var(--o1) 0 var(--c1), var(--o2) var(--o2) 0 var(--c2), var(--o3) var(--o3) 0 var(--c3);
+  transition:transform .35s cubic-bezier(.22,.61,.36,1), --o1 .35s cubic-bezier(.22,.61,.36,1),
+             --o2 .35s cubic-bezier(.22,.61,.36,1), --o3 .35s cubic-bezier(.22,.61,.36,1);
 }
-.work-bg-slide.is-active{opacity:1;}
-.work-bg-slide img{
-  position:absolute; top:50%; left:50%;
-  width:min(1400px, 130vw); height:auto;
-  /* % here is the img's own size, which is what centering wants */
-  transform:translate(-50%,-50%) rotate(-6deg) scale(1.06);
-  transition:transform 1.4s cubic-bezier(.22,.61,.36,1);
-  opacity:var(--work-bg-opacity, .5); filter:grayscale(1) sepia(.35); mix-blend-mode:multiply;
-  -webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 50%, #000 35%, transparent 100%);
-          mask-image:radial-gradient(ellipse 60% 55% at 50% 50%, #000 35%, transparent 100%);
+@media (hover:hover){
+  .about-photo:hover{
+    transform:translate(-10px,-10px); --o1:10px; --o2:20px; --o3:30px;
+    animation:band-cycle 3s linear infinite;
+  }
 }
-/* Soft white halo behind the heading so it stays readable over the
-   backdrop. justify-self:start shrinks the group to its text so the halo
-   hugs the words instead of spanning the grid column. */
-#work .section-title-group{position:relative; isolation:isolate; justify-self:start;}
-#work .section-title-group::before{
-  content:""; position:absolute; inset:-16px -28px; z-index:-1;
-  background:rgba(255,255,255,.5); border-radius:24px; filter:blur(18px);
+@keyframes band-cycle{
+  0%, 100%{--c1:#F1E1BF; --c2:#D69A3C; --c3:#B84A28;}
+  33.3%{--c1:#D69A3C; --c2:#B84A28; --c3:#F1E1BF;}
+  66.6%{--c1:#B84A28; --c2:#F1E1BF; --c3:#D69A3C;}
 }
-.work-bg-slide.is-active img{
-  transform:translate(-50%,-50%) rotate(-6deg) scale(1);
-  animation:work-bg-flash 1.8s ease-out;
-}
-/* Color pulse: a newly active backdrop arrives in full color, holds a
-   beat, then settles into the resting mono look. The end frame matches
-   the base img rule, so there's no jump when the animation lets go. */
-@keyframes work-bg-flash{
-  0%, 30%{filter:grayscale(0) sepia(0); opacity:var(--work-bg-flash-opacity, .9);}
-  100%{filter:grayscale(1) sepia(.35); opacity:var(--work-bg-opacity, .5);}
-}
-/* Mostly-dark screenshots turn into heavy grey slabs at full strength */
-.work-bg-slide--dark{--work-bg-opacity:.22; --work-bg-flash-opacity:.55;}
-/* Portrait phone shots size off height so they don't blow up to 130vw */
-.work-bg-slide--phone img{width:auto; height:min(88vh, 900px); max-width:none;}
 @media (prefers-reduced-motion: reduce){
-  .work-bg-slide, .work-bg-slide img{transition:none;}
-  .work-bg-slide.is-active img{animation:none;}
+  .about-photo:hover{animation:none; --c1:#F1E1BF; --c2:#D69A3C; --c3:#B84A28;}
+}
+/* ---------- stacked-band hover (shared) ----------
+   Same idea as the photo: on hover, three bands (cream, gold, rust) fan out
+   underneath and the colors cycle (band-cycle above). Buttons lift up-left
+   with diagonal bands; text links keep still and get three stacked underlines.
+   Hover only on devices that have it; keyboard focus always. */
+.btn{
+  --o1:0px; --o2:0px; --o3:0px;
+  box-shadow:var(--o1) var(--o1) 0 var(--c1), var(--o2) var(--o2) 0 var(--c2), var(--o3) var(--o3) 0 var(--c3);
+  transition:transform .25s cubic-bezier(.22,.61,.36,1), --o1 .25s cubic-bezier(.22,.61,.36,1),
+             --o2 .25s cubic-bezier(.22,.61,.36,1), --o3 .25s cubic-bezier(.22,.61,.36,1);
+}
+.btn:focus-visible:not(:disabled){transform:translate(-3px,-3px); --o1:3px; --o2:6px; --o3:9px; animation:band-cycle 3s linear infinite;}
+@media (hover:hover){
+  .btn:hover:not(:disabled){transform:translate(-3px,-3px); --o1:3px; --o2:6px; --o3:9px; animation:band-cycle 3s linear infinite;}
+}
+.navbar-nav a, .role-cta a, .colophon a, .work-pill, .work-more-link{
+  --o1:0px; --o2:0px; --o3:0px;
+  box-shadow:0 var(--o1) 0 var(--c1), 0 var(--o2) 0 var(--c2), 0 var(--o3) 0 var(--c3);
+  transition:color .2s ease, --o1 .25s cubic-bezier(.22,.61,.36,1), --o2 .25s cubic-bezier(.22,.61,.36,1), --o3 .25s cubic-bezier(.22,.61,.36,1);
+}
+.role-cta a:hover, .role-cta a:focus-visible, .colophon a:hover, .colophon a:focus-visible,
+.work-pill:hover, .work-pill:focus-visible, .work-more-link:hover, .work-more-link:focus-visible{
+  --o1:3px; --o2:6px; --o3:9px; animation:band-cycle 3s linear infinite; text-decoration:none;
+}
+@media (min-width:769px){
+  /* Desktop nav only: the stacked mobile menu has no room for 9px of bands. */
+  .navbar-nav a:hover, .navbar-nav a:focus-visible{--o1:3px; --o2:6px; --o3:9px; animation:band-cycle 3s linear infinite;}
+  .navbar-nav a:hover:not(.active), .navbar-nav a:focus-visible:not(.active){border-bottom-color:transparent;}
+}
+@media (prefers-reduced-motion: reduce){
+  .btn:hover, .btn:focus-visible, .navbar-nav a:hover, .navbar-nav a:focus-visible,
+  .role-cta a:hover, .role-cta a:focus-visible, .colophon a:hover, .colophon a:focus-visible,
+  .work-pill:hover, .work-pill:focus-visible, .work-more-link:hover, .work-more-link:focus-visible{
+    animation:none; --c1:#F1E1BF; --c2:#D69A3C; --c3:#B84A28;
+  }
 }
 
-/* ---------- shared one-at-a-time carousel (about pillars + work cards) ---------- */
-/* One slide in view at a time, JS-driven translateX (same philosophy as
-   the outer page pager: an explicit index drives the transform, rather
-   than native scroll-snap) with arrow buttons and dot indicators. Shared
-   by #about's pillars and #work's case studies (assets/pillars.js inits
-   every .pillars-carousel it finds) -- only each slide's inner content
-   differs. */
-.pillars-carousel{margin-bottom:8px; border-radius:var(--radius);}
-.pillars-carousel:focus-visible{outline:2px solid var(--rust); outline-offset:4px;}
-.pillars-viewport{overflow:hidden; border-radius:var(--radius);}
-.pillars-track{display:flex; transition:transform .5s cubic-bezier(.22,.61,.36,1);}
-.pillars-track > *{flex:0 0 100%; width:100%; box-sizing:border-box;}
-.pillar{
-  background:var(--paper-2); padding:28px 32px; border:1px solid var(--line-soft);
-  min-height:220px;
+/* Phones: single column, no photo. */
+@media (max-width:700px){
+  .about-intro{grid-template-columns:1fr; gap:0;}
+  .about-photo{display:none;}
 }
-.pillars-nav{display:flex; align-items:center; justify-content:center; gap:18px; margin-top:20px;}
-.pillars-arrow{
-  width:38px; height:38px; flex:none; border-radius:50%; border:1px solid var(--line-soft);
-  background:var(--paper); font-family:var(--f-display); font-size:1.3rem; line-height:1;
-  color:var(--ink); display:flex; align-items:center; justify-content:center; cursor:pointer;
-  transition:border-color .2s ease, color .2s ease;
+.about-bio p{color:var(--ink-soft);}
+.about-bio p + p{margin-top:1em;}
+.about-bio mark{
+  background:linear-gradient(transparent 55%, rgba(224,169,63,.55) 55%);
+  color:var(--ink); font-weight:700; padding:0 .1em;
 }
-.pillars-arrow:hover, .pillars-arrow:focus-visible{border-color:var(--rust); color:var(--rust-dark);}
-.pillars-arrow:focus-visible{outline:2px solid var(--rust); outline-offset:2px;}
-.pillars-dots{display:flex; align-items:center; gap:9px;}
-.pillars-dot{
-  width:9px; height:9px; padding:0; border-radius:50%; border:1px solid var(--line-soft);
-  background:var(--paper-3); cursor:pointer; transition:background .2s ease, border-color .2s ease, transform .2s ease;
+
+/* Client / project marquee: timer-driven, not scroll-driven. */
+.marquee{
+  overflow:hidden; margin:0 -28px; padding:18px 0;
+  border-block:1px solid var(--line);
+  -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-.pillars-dot:hover{border-color:var(--rust);}
-.pillars-dot.is-active{background:var(--rust); border-color:var(--rust); transform:scale(1.25);}
-.pillar-num{font-family:var(--f-mono); font-size:.72rem; color:var(--rust-dark); letter-spacing:.08em;}
-.pillar h3{font-family:var(--f-display); font-size:1.3rem; margin:8px 0 8px; font-weight:600;}
-.pillar p{color:var(--ink-soft); font-size:.95rem;}
-.pillar-example{
-  margin:14px 0 0; padding-top:14px; border-top:1px solid var(--line-soft);
-  font-size:.92rem;
+.marquee-track{display:flex; width:max-content; animation:marquee 80s linear infinite;}
+.marquee:hover .marquee-track{animation-play-state:paused;}
+.marquee ul{display:flex; flex:none; margin:0; padding:0; list-style:none;}
+.marquee li{
+  font-family:var(--f-display); font-style:italic; font-weight:600;
+  font-size:clamp(1.3rem, 2.6vw, 1.9rem); color:var(--ink); white-space:nowrap;
+  display:flex; align-items:center;
 }
-.pillar-example strong{
-  font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
-  color:var(--rust-dark); font-weight:700;
-}
+.marquee li img{display:block; width:auto; filter:grayscale(1); opacity:.7; transition:filter .25s ease, opacity .25s ease;}
+.marquee li.h30 img{height:30px;}
+.marquee li.h40 img{height:40px;}
+.marquee li.h48 img{height:48px;}
+.marquee li.h54 img{height:54px;}
+.marquee li:hover img{filter:none; opacity:1;}
+.marquee li::after{content:"\2726"; color:var(--rust); font-size:.7rem; margin:0 2rem;}
+@keyframes marquee{to{transform:translateX(-50%);}}
+@media (prefers-reduced-motion: reduce){ .marquee-track{animation:none;} }
 
 /* ---------- contact ---------- */
 .contact-card{
   background:var(--ink); color:#fff; border-radius:var(--radius);
-  padding:44px 36px; display:flex; flex-direction:column; gap:18px;
+  padding:44px 40px; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  gap:32px 56px; align-items:stretch;
 }
-.contact-card h2{font-family:var(--f-display); font-weight:600; font-size:clamp(1.6rem, 4vw, 2.2rem); color:#fff;}
-.contact-card p{color:var(--paper-3); max-width:52ch;}
+.contact-intro{display:flex; flex-direction:column; gap:12px;}
+/* Doodles (assets/doodles.js) draw themselves here, one at a time, in the space under the copy. */
+.contact-doodle{position:relative; flex:1; min-height:140px;}
+.contact-doodle .doodle{opacity:.5;}
+.contact-doodle .doodle.is-leaving{opacity:0;}
+/* Heading sits outside the card, in white over the sliding color panels. */
+#contact .section-headline{color:#fff;}
+.contact-card p{color:var(--paper-3); font-size:1.05rem; line-height:1.6;}
 /* ---------- contact form ---------- */
-.contact-form-wrap{margin-top:12px; padding-top:24px; border-top:1px solid rgba(255,255,255,.16);}
-.contact-form{display:flex; flex-direction:column; gap:16px; max-width:52ch;}
+.contact-form-wrap{margin:0;}
+.contact-form{display:flex; flex-direction:column; gap:16px;}
 .contact-form-row{display:flex; gap:16px; flex-wrap:wrap;}
 .contact-form-row .contact-form-field{flex:1 1 180px;}
 .contact-form-honeypot{position:absolute; left:-9999px; width:1px; height:1px; opacity:0;}
@@ -514,18 +506,20 @@ a.work-card:hover, a.work-card:focus-visible{box-shadow:var(--shadow-sm);}
   outline:none; border-color:var(--gold); background:rgba(255,255,255,.1);
 }
 .contact-form-actions{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+.contact-form-field .req{color:var(--gold); font-weight:700;}
 .contact-form-actions .btn-primary{background:var(--rust); border:none;}
 .contact-form-actions .btn-primary:disabled{opacity:.6; cursor:default;}
 .contact-form-status{font-family:var(--f-mono); font-size:.78rem; color:rgba(255,255,255,.75);}
 .contact-form-status.is-success{color:var(--gold);}
 .contact-form-status.is-error{color:#f2a691;}
+@media (max-width:760px){
+  .contact-card{grid-template-columns:1fr; padding:36px 24px;}
+  .contact-form-wrap{padding-top:24px; border-top:1px solid rgba(255,255,255,.16);}
+  .contact-doodle{display:none;}
+}
 
 /* ---------- contact: sliding panel background ---------- */
-/* Same zero-height sticky trick as the About lava background (see there
-   for why: it's needed so this layer stays pinned behind the section
-   without consuming layout space or scrolling away with content), full
-   var(--page-h) tall so each panel spans the entire viewport, top to
-   bottom. opacity:.5 matches the hero wave's treatment.
+/* Fills the Contact section and scrolls with it. opacity:.5 matches the hero wave's treatment.
 
    This is JS-driven (assets/contact-panels.js), not a CSS @keyframes
    loop -- a pure-CSS attempt (independent animation-delay per panel on a
@@ -543,9 +537,9 @@ a.work-card:hover, a.work-card:focus-visible{box-shadow:var(--shadow-sm);}
    own current one or either neighbor's current one, and sets it --
    `transition: transform` below is what turns that JS-driven state
    change into an animated slide instead of an instant jump. */
-.contact-bg{position:sticky; top:0; height:0; overflow:visible; z-index:0; pointer-events:none; opacity:.5;}
+.contact-bg{position:absolute; inset:0; overflow:hidden; z-index:0; pointer-events:none; opacity:.5;}
 .contact-bg-inner{
-  position:absolute; top:0; left:0; width:100vw; height:var(--page-h);
+  position:absolute; inset:0;
   display:flex; overflow:hidden;
 }
 .contact-panel{flex:1 1 0; height:100%; overflow:hidden; position:relative;}
