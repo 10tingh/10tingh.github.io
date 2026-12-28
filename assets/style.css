@@ -462,10 +462,7 @@ body[data-active-section="experience"] .scroll-progress-bar{background:var(--gol
   display:flex; align-items:center;
 }
 .marquee li img{display:block; width:auto; filter:grayscale(1); opacity:.7; transition:filter .25s ease, opacity .25s ease;}
-.marquee li.h30 img{height:30px;}
-.marquee li.h40 img{height:40px;}
-.marquee li.h48 img{height:48px;}
-.marquee li.h54 img{height:54px;}
+.marquee li img{height:var(--h);} /* per-logo optical size, set inline in index.html */
 .marquee li:hover img{filter:none; opacity:1;}
 .marquee li::after{content:"\2726"; color:var(--rust); font-size:.7rem; margin:0 2rem;}
 @keyframes marquee{to{transform:translateX(-50%);}}
