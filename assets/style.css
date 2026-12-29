@@ -566,3 +566,6 @@ body[data-active-section="experience"] .scroll-progress-bar{background:var(--gol
   background:var(--paper); border-radius:var(--radius-sm); box-shadow:var(--shadow-sm);
 }
 .colophon a{color:var(--ink-soft);}
+
+/* Work grid height changes with the filters, so pin its top: centering would move the headline and filters. */
+#work .page-inner{margin-top:0;}
