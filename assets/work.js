@@ -1,5 +1,6 @@
 // Work grid: grouped type filter, six tiles by default, "See N more" for the rest.
-// Tiles carry data-group (b2b|apps|websites); see index.html.
+// Products = any tile not in the websites group; AI-powered = any tile with the AI tag.
+// data-group (b2b|apps|websites) also sets the tile's under-layer color in style.css.
 (function(){
   var grid = document.getElementById('workGrid');
   var more = document.getElementById('workMore');
@@ -8,17 +9,24 @@
   var pills = [].slice.call(document.querySelectorAll('.work-pill'));
   var state = {group:'all', expanded:false};
 
+  function inFilter(t, g){
+    if (g === 'all') return true;
+    if (g === 'ai') return !!t.querySelector('.work-tag');
+    if (g === 'products') return t.dataset.group !== 'websites';
+    return t.dataset.group === g;
+  }
+
   pills.forEach(function(p){
     var g = p.getAttribute('data-filter');
     p.querySelector('.work-pill-count').textContent =
-      tiles.filter(function(t){ return g === 'all' || t.dataset.group === g; }).length;
+      tiles.filter(function(t){ return inFilter(t, g); }).length;
   });
 
   function render(){
     var limit = state.expanded ? Infinity : 6;
     var shown = 0, matching = 0;
     tiles.forEach(function(t){
-      var ok = (state.group === 'all' || t.dataset.group === state.group);
+      var ok = inFilter(t, state.group);
       if (ok) matching++;
       var show = ok && shown < limit;
       if (show) shown++;
