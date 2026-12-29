@@ -164,7 +164,8 @@
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
   // sectionId: doodles only draw while that section is the active one.
-  // local: a small box (the Contact card) -- small, two at most (one drawing while the last fades), anywhere inside it.
+  // local: a small box (the Contact card) -- small, two at most (one drawing while the last fades), each in its own
+  // half of the box so they never overlap.
   function run(layer, sectionId, local){
 
     var DRAW_MS = 2200;   // ~ stroke stagger (55% of this) + the 1s per-stroke draw in style.css
@@ -194,7 +195,6 @@
     // text). Retries a few times to avoid landing on a doodle already showing.
     function pickSpot(size){
       var w = layer.clientWidth, h = layer.clientHeight;
-      if (local) return {x: Math.random() * Math.max(0, w - size), y: Math.random() * Math.max(0, h - size)};
       var gutter = (w - 920) / 2;
       // The layer spans the whole (tall) section; only draw in the part on screen.
       var r = layer.getBoundingClientRect();
@@ -225,8 +225,19 @@
       var name = pickName();
       var big = Math.random() < BIG_CHANCE;
       var size = big ? 170 + Math.round(Math.random() * 50) : 70 + Math.round(Math.random() * 45);
-      if (local) size = Math.min(size, layer.clientWidth - 8, layer.clientHeight - 8);
-      var spot = pickSpot(size);
+      var spot, half = 0;
+      if (local){
+        // Split the box along its longer side. 1.25 leaves room for the tilt and the wobble filter.
+        var w = layer.clientWidth, h = layer.clientHeight, wide = w >= h;
+        var cw = wide ? w / 2 : w, ch = wide ? h : h / 2;
+        half = live.some(function(d){ return d.half === 0; }) ? 1 : 0;
+        size = Math.min(size, Math.floor(Math.min(cw, ch) / 1.25));
+        var pad = size * .125;
+        spot = {
+          x: (wide ? half * cw : 0) + pad + Math.random() * Math.max(0, cw - size - 2 * pad),
+          y: (wide ? 0 : half * ch) + pad + Math.random() * Math.max(0, ch - size - 2 * pad)
+        };
+      } else spot = pickSpot(size);
       var tilt = (Math.random() * 16 - 8).toFixed(1);
 
       var svg = document.createElementNS(SVG_NS, 'svg');
@@ -253,7 +264,7 @@
       svg.appendChild(g);
       layer.appendChild(svg);
 
-      var entry = {el:svg, x:spot.x, y:spot.y, size:size};
+      var entry = {el:svg, x:spot.x, y:spot.y, size:size, half:half};
       live.push(entry);
 
       setTimeout(function(){

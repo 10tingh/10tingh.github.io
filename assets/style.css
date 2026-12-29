@@ -481,6 +481,7 @@ body[data-active-section="experience"] .scroll-progress-bar{background:var(--gol
 .contact-doodle .doodle.is-leaving{opacity:0;}
 /* Heading sits outside the card, in white over the sliding color panels. */
 #contact .section-headline{color:#fff;}
+#contact .section-headline span{background:var(--rust); padding:0 .14em;}
 .contact-card p{color:var(--paper-3); font-size:1.05rem; line-height:1.6;}
 /* ---------- contact form ---------- */
 .contact-form-wrap{margin:0;}
