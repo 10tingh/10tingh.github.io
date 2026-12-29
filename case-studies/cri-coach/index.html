@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CRI Coach: Helping People Write the Contributions They Actually Made — Case Study — Tyler Entingh</title>
+<title>CRI Coach: An AI Coach Built to Ask Instead of Invent — Case Study — Tyler Entingh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -233,8 +233,9 @@
   .nextnav a:hover, .nextnav a:focus-visible{color:var(--rust-dark);}
   .nextnav .to{display:block; font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ink); margin-top:6px; text-transform:none; letter-spacing:0;}
 </style>
+<link rel="stylesheet" href="../components.css">
 </head>
-<body>
+<body class="t-navy">
 
 <div class="indexbar">
   <div class="indexbar-inner">
@@ -243,231 +244,68 @@
   </div>
 </div>
 
-<!-- ============ COVER / AT-A-GLANCE ============ -->
 <header class="cover">
-  <div class="cover-inner">
-    <p class="eyebrow">Case Study</p>
-
-    <h1>CRI Coach: Helping People Write the Contributions They Actually Made</h1>
-
-    <p class="position">An AI coach that turns rough notes about your work into statements a Pay Pool Panel can read and score.</p>
-
-    <div class="meta-strip">
-      <div class="meta-cell">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">Product Designer &amp; Developer</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Timeline</span>
-        <span class="meta-value">About 12 weeks</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Team</span>
-        <span class="meta-value">Me, a client reviewer, and subject-matter experts as testers</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Tools</span>
-        <span class="meta-value">Claude Code, Claude API, Node.js, Playwright</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Company</span>
-        <span class="meta-value">Entingh Ventures, for Mission Forward Training</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Outcome</span>
-        <span class="meta-value">Launches April 2027</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Wave motif — signature graphic, use once per page. The final-state
-       screenshot lives in Plate 00 below, not up here, so this motif is
-       the only visual in the cover. -->
-  <div class="cover-wave" aria-hidden="true">
-    <svg viewBox="0 25 1200 275" preserveAspectRatio="none">
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="butt"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--rust)" stroke-width="30" stroke-linecap="butt" transform="translate(0,24)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--gold)" stroke-width="30" stroke-linecap="butt" transform="translate(0,48)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--paper-3)" stroke-width="30" stroke-linecap="butt" transform="translate(0,72)"/>
-    </svg>
-  </div>
+<div class="cover-inner">
+<p class="eyebrow">Case study · AI product</p>
+<h1>CRI Coach: An AI Coach Built to Ask Instead of Invent</h1>
+<p class="position">Helping civilians turn rough notes about their work into statements a pay panel can read.</p>
+<div class="skim"><div><b>The problem</b><span>People’s pay depends on statements most of them write as duty lists.</span></div><div><b>My call</b><span>Ask, don’t invent. Show which criteria are covered, and never grade the person.</span></div><div><b>The result</b><span>Built and tested. Launches April 2027, with measures set before launch.</span></div></div>
+<div class="meta-strip">
+<div class="meta-cell"><span class="meta-label">Role</span><span class="meta-value">Product Designer &amp; Developer</span></div>
+<div class="meta-cell"><span class="meta-label">Timeline</span><span class="meta-value">About 12 weeks</span></div>
+<div class="meta-cell"><span class="meta-label">Team</span><span class="meta-value">Me, a client reviewer, subject-matter experts as testers</span></div>
+<div class="meta-cell"><span class="meta-label">Tools</span><span class="meta-value">Claude Code, Claude API, Node.js, Playwright</span></div>
+<div class="meta-cell"><span class="meta-label">Company</span><span class="meta-value">Entingh Ventures, for Mission Forward Training</span></div>
+<div class="meta-cell"><span class="meta-label">Year</span><span class="meta-value">2026</span></div>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+</div>
 </header>
 
 <main class="wrap">
+<div class="figure"><img src="images/dashboard.webp" alt="My statements screen with progress against the descriptors for three factors." loading="lazy"><div class="caption">My statements: progress against the criteria needed (sample data)</div></div>
 
-  <section class="plate" id="summary">
-    <div class="plate-head">
-      <div class="plate-num">00</div>
-      <div class="plate-title-group">
-        <span class="kicker">Executive Summary</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>Department of War civilians in AcqDemo write contribution plans and reports that affect their pay, and many describe duties instead of contributions and impact. I designed and built CRI Coach, which asks the right questions, matches the answers to the descriptors for each factor, and drafts a statement without inventing facts. Testers told me early versions asked the same things twice, produced thin statements, and left them unsure what to do next, and I rebuilt the flow around that. It launches in April 2027.</p>
-    </div>
+<section class="sec"><b class="k">The problem</b><h2>Good work goes unseen when it is written as a job description</h2>
+<p>Under AcqDemo, a Pay Pool Panel reads each person’s statements for Contribution, Results and Impact against written descriptors for their level. The panel can only score what is on the page. Mission Forward Training teaches this well in class, but people write alone, later, on deadline.</p>
+<div class="why"><b class="k">Framing</b><p>That made the moment of writing the product, not the course. A library of guidance would have repeated the class. A coach that works on the person’s own sentence could change what reaches the panel.</p></div>
+</section>
 
-    <div class="figure">
-      <img src="images/dashboard.webp" alt="CRI Coach My statements screen showing descriptors met, progress for each of three factors, and one contribution in progress.">
-      <div class="caption">My statements: progress against the descriptors needed (sample data)</div>
-    </div>
-  </section>
+<section class="sec"><b class="k">One example</b><h2>From a rough note to a statement</h2>
+<div class="chat"><p class="me"><b>You</b>Wrote the quarterly readiness brief and made the case for moving money to spare parts. Two other commands asked to reuse my one-page version.</p><p><b>Coach</b>How much was moved, and who decided?</p><p class="me"><b>You</b>$1.2M. The commanding general and eight directors, same day.</p><p><b>Coach</b>Draft: “Presented the quarterly readiness brief; the commanding general and eight directors approved moving $1.2M to spare parts the same day.” For the reuse, I still need the <mark>names of the two commands</mark>.</p></div>
+<p>The example uses sample data. The highlighted blank is the point: the coach asks for a fact it does not have instead of writing a plausible one.</p>
+<div class="figure"><img src="images/statement.webp" alt="Chat on the left and the drafted statement on the right with one highlighted blank." loading="lazy"><div class="caption">The same idea in the product (sample data)</div></div>
+</section>
 
-  <section class="plate" id="setup">
-    <div class="plate-head">
-      <div class="plate-num">01</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Setup</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>Contribution plans and self-assessments are scored by a Pay Pool Panel, and those scores drive pay. The panel reads for Contribution, Results and Impact (C-R-I) against the descriptors for each factor and level. Most people write what their job is instead of what changed because of them, so the panel can't see it.</p>
-      <p>Mission Forward Training teaches the fix in its courses. The gap comes afterward, when people write alone, on deadline. The company wanted a tool that puts the program's best practices and AI next to them while they write.</p>
-    </div>
-  </section>
+<section class="sec"><b class="k">The guardrails</b><h2>Trust had to be built into the pipeline, not the tone</h2>
+<ol class="flow"><li><b>Answers</b>Kept in one shared store, so nothing is asked twice</li><li><b>Model</b>Told to use only what the person said</li><li><b>Blanks</b>Missing facts become visible questions</li><li><b>Neutrality check</b>Server catches judging words and asks again</li><li><b>Person</b>Edits, approves and copies</li></ol>
+<p>Drafts do go to an AI service, so the screen says so and tells people not to include names, classified or sensitive details. Nothing they write is saved on our servers. That trade-off buys real coaching, and it is stated where people type, not buried in a policy.</p>
+</section>
 
-  <section class="plate" id="approach">
-    <div class="plate-head">
-      <div class="plate-num">02</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Approach</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>I started with a creative brief, a product requirements document and a working demo, then iterated with the client and subject-matter experts. Each round I tested with fictional samples only: end-to-end browser tests, accessibility checks, and repeat runs against the real model to make sure the same input got the same questions and the same result.</p>
-      <p>Privacy shaped the design from the start. There are no accounts, what people write is not saved on our servers, and their work stays in their own browser, where they can download or erase it.</p>
-    </div>
+<section class="sec"><b class="k">What testing changed</b><h2>Four complaints, four root causes</h2>
+<p>Each round used fictional samples only: end-to-end browser tests, accessibility checks, and repeat runs against the real model so the same input got the same questions and result.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Testers said</th><th scope="col">Root cause</th><th scope="col">What I changed</th><th scope="col">How I checked</th></tr></thead><tbody><tr><th scope="row">“I already answered that”</th><td>Each screen kept its own memory</td><td>One shared store of facts, plus “I’m not sure”</td><td>Scripted repeat runs</td></tr><tr><th scope="row">“What do I do next?”</th><td>A dashboard and pop-ups with no primary path</td><td>One question per screen, one main button, step count</td><td>End-to-end walkthroughs</td></tr><tr><th scope="row">“It put everything in one factor”</th><td>Everyday words didn’t match official language</td><td>Plain-language glossary and a stated reason for each suggestion</td><td>45 cases, three runs each</td></tr><tr><th scope="row">“The statement is thin”</th><td>Matching the descriptor stripped out who and how much</td><td>An evidence step and an impact step</td><td>Side-by-side statement review</td></tr></tbody></table></div>
+<p>On the 45-case set, correct factor picks went from 89% to all 135 runs. I tuned against that same set, so it proves the fix works on known cases, not that it is right every time. The next check is a fresh set I have not seen.</p>
+</section>
 
-    <h3 class="subhead" style="margin-top:36px">What testers told me, and what changed</h3>
-    <div class="decisions">
-      <div class="decision">
-        <span class="decision-num">Feedback 01</span>
-        <h3>Testers kept saying “I already answered that”</h3>
-        <p>Every answer now goes into one shared store that all the questions read from. “I’m not sure” is always allowed.</p>
-        <p>Being asked twice was the fastest way to lose someone’s trust in the tool.</p>
-      </div>
+<section class="sec"><b class="k">Trade-offs</b><h2>What I chose, and what the other option was better at</h2>
+<div class="cards"><div class="card"><h3>Coach through questions, not a blank form</h3><p>A form is faster for confident writers. Most people here aren’t, and a question gets detail a text box doesn’t.</p></div><div class="card"><h3>Show coverage, not a score</h3><p>A score feels more satisfying. But the tool can’t know how a panel will rate, so it shows what is demonstrated and what needs evidence.</p></div><div class="card"><h3>No accounts</h3><p>Accounts would give history across devices. They would also mean holding sensitive work writing, which this audience should not have to trust us with.</p></div></div>
+<div class="figure"><img src="images/descriptors.webp" alt="Panel listing descriptors as clearly shown, needing evidence, or not included." loading="lazy"><div class="caption">Coverage instead of a grade (sample data)</div></div>
+</section>
 
-      <div class="decision">
-        <span class="decision-num">Feedback 02</span>
-        <h3>Nobody knew what to do next</h3>
-        <p>I replaced the dashboard and pop-ups with a guided flow: one plain question per screen, one main button, and a visible step count.</p>
-        <p>People writing on deadline need to know the next move without reading instructions.</p>
-      </div>
+<section class="sec"><b class="k">The result</b><h2>Pre-launch now; here is how I will know it worked</h2>
+<div class="tiles"><div class="tile"><strong>April 2027</strong><span>Scheduled launch</span><em>Fact</em></div><div class="tile plan"><strong>100%</strong><span>Target: pay pool acceptance of ratings</span><em>Goal</em></div><div class="tile plan"><strong>Under 15 min</strong><span>Median time from start to a copied statement</span><em>Success measure</em></div><div class="tile plan"><strong>0</strong><span>Facts in a draft that the person never supplied</span><em>Success measure</em></div></div>
+<p>Alongside those, I would compare the share of statements that reach a finished state with no blanks, and ask panel members whether contributions are easier to locate than the year before.</p>
+</section>
 
-      <div class="decision">
-        <span class="decision-num">Feedback 03</span>
-        <h3>Almost everything landed in one factor</h3>
-        <p>I added a plain-language glossary that connects everyday words, like lesson plans or newsletters, to each factor, and the coach now says why it suggests one.</p>
-        <p>On my set of 45 realistic test descriptions, the right factor went from 89% to all 135 of 135 runs.</p>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Feedback 04</span>
-        <h3>The statements were too thin</h3>
-        <p>I added an evidence step that asks for the specifics behind each descriptor, and an impact step that asks what got better: time, cost, errors, quality.</p>
-        <p>Matching descriptor language isn’t enough if the who, what and how much get stripped out.</p>
-      </div>
-    </div>
-
-    <div class="figure">
-      <img src="images/goals.webp" alt="CRI Coach setup screen with two optional boxes for an existing contribution plan and organization goals, filled with sample text." loading="lazy">
-      <div class="caption">Setup, with sample data: bring the plan and goals you already have</div>
-    </div>
-  </section>
-
-  <section class="plate" id="work">
-    <div class="plate-head">
-      <div class="plate-num">03</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Work</span>
-      </div>
-    </div>
-    <div class="decisions">
-      <div class="decision">
-        <span class="decision-num">Decision 01</span>
-        <h3>The coach never invents a fact</h3>
-        <p>Missing numbers, names and roles show as highlighted blanks, and clicking one asks a question about it.</p>
-        <p class="alt">Considered instead: letting the model fill gaps with plausible detail so drafts looked finished.</p>
-        <p>A pay document with an invented claim is worse than an unfinished one. A walkthrough of an early build showed the draft claiming authorship the sample user never mentioned, so this became a hard rule.</p>
-      </div>
-
-    <div class="figure">
-      <img src="images/statement.webp" alt="The statement screen: a chat with the coach on the left and a drafted C-R-I statement on the right, with descriptor language underlined and one missing detail highlighted." loading="lazy">
-      <div class="caption">Chat on the left, statement on the right, blank highlighted (sample data)</div>
-    </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 02</span>
-        <h3>Show the descriptors, not a grade</h3>
-        <p>Descriptor language is underlined in the statement, and a panel lists which descriptors are clearly shown and which need more evidence.</p>
-        <p class="alt">Considered instead: scoring the statement and telling people how good it is.</p>
-        <p>The tool can’t know how a panel will score. It can show what the statement demonstrates and leave the judgment with the person.</p>
-      </div>
-
-    <div class="figure">
-      <img src="images/descriptors.webp" alt="A panel listing four Communication descriptors, marking which are clearly shown, which need more evidence, and which are not in the statement." loading="lazy">
-      <div class="caption">Which descriptors the statement shows (sample data)</div>
-    </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 03</span>
-        <h3>Stay neutral</h3>
-        <p>The coach doesn’t congratulate or praise. A check on the server catches judging words and asks the model again.</p>
-        <p class="alt">Considered instead: an encouraging coach voice.</p>
-        <p>Praise reads as a prediction about the rating, and the tool has no basis to make one.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="plate" id="outcome">
-    <div class="plate-head">
-      <div class="plate-num">04</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Outcome</span>
-      </div>
-    </div>
-    <p class="pullquote">“Never invent a fact. Always get the person to a finished statement.”</p>
-
-    <div class="statgrid">
-      <div class="stat">
-        <span class="num">April 2027</span>
-        <span class="lbl">Scheduled launch. Results are pending</span>
-      </div>
-    </div>
-
-    <div class="plate-body">
-      <p>Results are pending until the tool goes live in April 2027. The goal is 100% Pay Pool acceptance of ratings, by making it quick and easy for a panel to see how each contribution and impact lines up with the descriptors for its factor. That is a target, and I'll update this page with what actually happens.</p>
-    </div>
-  </section>
-
-  <section class="plate" id="takeaway">
-    <div class="plate-head">
-      <div class="plate-num">05</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Takeaway</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>The testers' complaints were the most useful thing I got. “I already answered that” turned into a rule about memory, and “this isn't detailed enough” turned into two new steps in the flow. A polished demo would not have told me either one.</p>
-    </div>
-  </section>
-
+<section class="sec"><b class="k">What I learned</b><h2>The complaints were the design brief</h2>
+<p>A polished demo would not have told me that people felt unheard when asked twice. That became a system rule about memory, and it is now the first thing I test.</p>
+</section>
+<p class="note">Screenshots use sample data. The dialogue is a condensed illustration.</p>
 </main>
 
-<!-- ============ PREV / NEXT + BACK ============ -->
-<!-- Mirrors rendevor/index.html: a single back-link for now. Restore the
-     two-link prev/next pattern from case-study-template.html once the
-     case studies link to each other. -->
 <div class="wrap">
-  <div class="nextnav">
-    <a href="/#work">← All case studies</a>
-  </div>
-  <div class="colophon">
-    <span>Tyler Entingh · Case Studies · tylerentingh.com</span>
-  </div>
+<div class="nextnav"><a href="/#work">← All case studies</a></div>
+<div class="colophon"><span>Tyler Entingh · Case Studies · tylerentingh.com</span></div>
 </div>
 
 </body>

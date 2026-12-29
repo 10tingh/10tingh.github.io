@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CS DISCO: Using AI to Transform the Legal Sector — Case Study — Tyler Entingh</title>
+<title>DISCO: Five Prototypes in a Day and a Half to Choose One Bet — Case Study — Tyler Entingh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -233,8 +233,9 @@
   .nextnav a:hover, .nextnav a:focus-visible{color:var(--rust-dark);}
   .nextnav .to{display:block; font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ink); margin-top:6px; text-transform:none; letter-spacing:0;}
 </style>
+<link rel="stylesheet" href="../components.css">
 </head>
-<body>
+<body class="t-navy">
 
 <div class="indexbar">
   <div class="indexbar-inner">
@@ -243,215 +244,65 @@
   </div>
 </div>
 
-<!-- ============ COVER / AT-A-GLANCE ============ -->
 <header class="cover">
-  <div class="cover-inner">
-    <p class="eyebrow">Case Study</p>
-
-    <h1>CS DISCO: Using AI to Transform the Legal Sector</h1>
-
-    <p class="position">A week-long workshop, 5 clickable prototypes in a day and a half, and one platform concept DISCO's board funded.</p>
-
-    <div class="meta-strip">
-      <div class="meta-cell">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">Senior Designer</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Timeline</span>
-        <span class="meta-value">About 2 weeks</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Team</span>
-        <span class="meta-value">Senior Designer (me), 1 Designer, 1 Product Manager, and SeeSaw Labs' CEO, working with DISCO's product leadership and attorneys as subject-matter experts</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Tools</span>
-        <span class="meta-value">Figma, Claude Code</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Company</span>
-        <span class="meta-value">SeeSaw Labs</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Outcome</span>
-        <span class="meta-value">DISCO's board approved additional funding for the workshop's concept, now in build for a 2027 release</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Wave motif — signature graphic, use once per page. The final-state
-       screenshot lives in Plate 00 below, not up here, so this motif is
-       the only visual in the cover. -->
-  <div class="cover-wave" aria-hidden="true">
-    <svg viewBox="0 25 1200 275" preserveAspectRatio="none">
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="butt"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--rust)" stroke-width="30" stroke-linecap="butt" transform="translate(0,24)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--gold)" stroke-width="30" stroke-linecap="butt" transform="translate(0,48)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--paper-3)" stroke-width="30" stroke-linecap="butt" transform="translate(0,72)"/>
-    </svg>
-  </div>
+<div class="cover-inner">
+<p class="eyebrow">Case study · Two-week AI sprint</p>
+<h1>DISCO: Five Prototypes in a Day and a Half to Choose One Bet</h1>
+<p class="position">Helping a legal software company turn an underused chatbot problem into a funded platform direction.</p>
+<div class="skim"><div><b>The problem</b><span>DISCO’s chatbot saw little use, and the board needed an AI plan.</span></div><div><b>My call</b><span>Make the options clickable, test them with real users, then combine what worked.</span></div><div><b>The result</b><span>Board funded the resulting concept; it is now in build for 2027.</span></div></div>
+<div class="meta-strip">
+<div class="meta-cell"><span class="meta-label">Role</span><span class="meta-value">Senior Designer</span></div>
+<div class="meta-cell"><span class="meta-label">Timeline</span><span class="meta-value">About 2 weeks</span></div>
+<div class="meta-cell"><span class="meta-label">Team</span><span class="meta-value">Me, 1 Designer, 1 PM, SeeSaw’s CEO, with DISCO product leads and attorneys</span></div>
+<div class="meta-cell"><span class="meta-label">Tools</span><span class="meta-value">Figma, Claude Code</span></div>
+<div class="meta-cell"><span class="meta-label">Company</span><span class="meta-value">SeeSaw Labs</span></div>
+<div class="meta-cell"><span class="meta-label">Year</span><span class="meta-value">2026</span></div>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+</div>
 </header>
 
 <main class="wrap">
+<div class="figure"><img src="images/platform%20hero.webp" alt="DISCO’s existing product." loading="lazy"><div class="caption">Where we started: DISCO’s existing product (image courtesy of CS DISCO). The new concept is unreleased, so it is not shown.</div></div>
 
-  <!-- ============ 00 — EXECUTIVE SUMMARY ============ -->
-  <section class="plate" id="summary">
-    <div class="plate-head">
-      <div class="plate-num">00</div>
-      <div class="plate-title-group">
-        <span class="kicker">Executive Summary</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>CS DISCO's AI chatbot wasn't getting used, the legal sector was changing fast around it, and its leadership had to show the board a plan to evolve and stand apart. In about 2 weeks, built around a week-long in-person workshop with DISCO's product leadership, we helped it pick its "big bet": we moved from discovery and personas to a prioritized problem worth solving, and as Senior Designer I turned the team's ideas and rough sketches into 5 clickable, mid-fidelity prototypes in a day and a half, in time to put them in front of real users on the final day. The best of those concepts converged into one new platform concept. DISCO's Chief Product Officer took our handoff to the board and secured additional funding, and DISCO is now building the concept in-house, with a marketing campaign already underway ahead of a 2027 release.</p>
-    </div>
+<section class="sec"><b class="k">The problem</b><h2>Adding a chatbot had not made the product smarter</h2>
+<p>DISCO wanted a “big bet”: one AI initiative for the next year. It had already added a chatbot, and adoption was poor because users didn’t find value in it.</p>
+<div class="why"><b class="k">Why it mattered</b><p>That failure shaped my approach. The next concept had to start from a lawyer’s task, not from a capability looking for a home.</p></div>
+</section>
 
-    <div class="figure">
-      <img src="images/platform%20hero.webp" alt="A screen from CS DISCO's platform.">
-      <div class="caption">Image courtesy of CS DISCO</div>
-    </div>
-  </section>
+<section class="sec"><b class="k">The week</b><h2>A decision a day, so nothing stayed theoretical</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Day</th><th scope="col">We decided</th><th scope="col">So that</th></tr></thead><tbody><tr><th scope="row">Discovery</th><td>Who we’re designing for</td><td>Ideas tie to real workflows</td></tr><tr><th scope="row">Personas</th><td>What each role needs</td><td>Trade-offs have a judge</td></tr><tr><th scope="row">Synthesis</th><td>Which opportunities matter</td><td>We stop widening</td></tr><tr><th scope="row">Problem and ideas</th><td>One problem to solve</td><td>Concepts are comparable</td></tr><tr><th scope="row">Prototype and test</th><td>What to carry forward</td><td>The board sees evidence</td></tr></tbody></table></div>
+</section>
 
-  <!-- ============ 01 — THE SETUP ============ -->
-  <section class="plate" id="setup">
-    <div class="plate-head">
-      <div class="plate-num">01</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Setup</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>CS DISCO makes software for legal work, and its product leadership needed to define a "big bet": one initiative to help it innovate and disrupt the legal sector with AI over the next year.</p>
-      <p>On AI, DISCO was early. It had worked a chatbot into its existing product, but adoption was poor because users didn't find value in it. AI also played little part in how DISCO built products.</p>
-      <p>Meanwhile, the legal sector was evolving quickly around it, and DISCO had to show its board a plan for how it would evolve and set itself apart in the market. DISCO brought in SeeSaw Labs as an outside perspective, to help it pick a big bet that would move the needle in a meaningful way.</p>
-    </div>
-  </section>
+<section class="sec"><b class="k">Choosing</b><h2>How a problem earned the week</h2>
+<div class="cards"><div class="card"><h3>Painful</h3><p>Does it cost the people who need help most real time or confidence?</p></div><div class="card"><h3>Valuable</h3><p>Would solving it move DISCO’s position, not just tidy a screen?</p></div><div class="card"><h3>Provable</h3><p>Can a clickable version get a real reaction by Friday?</p></div></div>
+<p>My role was design and prototyping. The priorities were set as a team with DISCO’s product leaders and attorneys, whose job was to say when something would not survive contact with legal work.</p>
+</section>
 
-  <!-- ============ 02 — THE APPROACH ============ -->
-  <section class="plate" id="approach">
-    <div class="plate-head">
-      <div class="plate-num">02</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Approach</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>The project ran about 2 weeks: the in-person workshop week, plus a few days on either end. From SeeSaw Labs, I worked alongside another designer, a product manager, and our CEO. DISCO brought its Chief Product Officer, head of engineering, head of product design, a handful of PMs, and attorneys as subject-matter experts. My role was pure design and prototyping.</p>
-      <p>Each day of the workshop took on one topic, worked through together with DISCO's team:</p>
-      <ol>
-        <li><strong>Discovery.</strong> We talked through the problem space and DISCO's users. Along the way we interviewed users, defined target audiences, and broke down their workflows.</li>
-        <li><strong>Personas.</strong> We built personas from those users and dug into their needs, goals, motivations, and frustrations, and how each fit into the workflow of a legal office.</li>
-        <li><strong>Synthesis.</strong> We pulled out areas of opportunity and began to prioritize them.</li>
-        <li><strong>Problem and ideas.</strong> We picked one problem, then ideated as a team on every way to solve it and why it was worth solving. That showed us the biggest pain points for the users who needed help the most.</li>
-      </ol>
-      <p>From there, I translated the team's ideas and rough sketches into mid-fidelity prototypes: 5 of them in a day and a half (see Decisions 01 and 02). DISCO's team works heavily in Figma, so the designs lived there, and I used Claude Code to turn them into working, clickable prototypes. On the final day, we put the concepts in front of real users DISCO had lined up.</p>
-      <p>The hardest part was that timeline. Building that many prototypes in such a short turnaround meant pulling an all-nighter to finish the concepts, and it was a physical drain.</p>
-      <p>At the end, we packaged up the week's work and findings and handed it off, along with a hype video to warm DISCO's board members up to the big-bet pitch. The week also showed DISCO how much faster a project moves when AI is built into the process.</p>
-    </div>
+<section class="sec"><b class="k">Decision 1</b><h2>Go wide in clickable form, not deep on one</h2>
+<div class="compare"><div><b class="k">Two polished concepts</b><ul><li>Higher craft on each</li><li>Bets early on which idea is right</li><li>Less for users to push against</li></ul></div><div><b class="k">Five mid-fidelity, clickable</b><ul><li>Rough edges</li><li>Users compare real alternatives</li><li>Strong parts can be found anywhere</li></ul></div></div>
+<p>Each concept had several flows. As static screens they would have been hard to follow, so I designed in Figma and used Claude Code to make them behave.</p>
+</section>
 
-    <div class="figure">
-      <img src="images/week-map.svg" alt="Recreated workshop timeline, left to right: discovery, personas, synthesis and priorities, problem and ideas, 5 prototypes in 1.5 days, concept validation with users, and handoff to the board.">
-      <div class="caption">Workshop timeline, recreated for this case study. Not an original project artifact.</div>
-    </div>
+<section class="sec"><b class="k">Decision 2</b><h2>Combine the parts instead of crowning a winner</h2>
+<ol class="flow"><li><b>5 prototypes</b>Each a different angle</li><li><b>Real users</b>Tried them on the final day</li><li><b>Pull the strengths</b>Value was spread across concepts</li><li><b>One platform</b>Separate feature sets that share information when useful</li></ol>
+<div class="why"><b class="k">Why it mattered</b><p>Picking a single favorite would have been an easier story for the board. It would also have thrown away the parts users responded to in the others.</p></div>
+</section>
 
-    <div class="figure">
-      <img src="images/persona-template.svg" alt="Recreated blank persona card with five fields: needs, goals, motivations, frustrations, and fit in a legal office's workflow. Field labels only, with grey placeholder bars in place of content.">
-      <div class="caption">Persona template, recreated for this case study. Not an original project artifact.</div>
-    </div>
+<section class="sec"><b class="k">The result</b><h2>Funded, and in build</h2>
+<div class="tiles"><div class="tile"><strong>Funded</strong><span>Board approved additional funding</span><em>Result</em></div><div class="tile"><strong>5</strong><span>Clickable prototypes in 1.5 days</span><em>Delivered</em></div><div class="tile"><strong>2027</strong><span>Planned release, built in-house</span><em>DISCO’s plan</em></div></div>
+<p>DISCO’s Chief Product Officer presented our handoff to the board. There is no product metric yet because nothing has released.</p>
+</section>
 
-    <div class="pillrow">
-      <span class="pill">Figma</span>
-      <span class="pill">Claude Code</span>
-    </div>
-  </section>
-
-  <!-- ============ 03 — THE WORK (key decisions) ============ -->
-  <section class="plate" id="work">
-    <div class="plate-head">
-      <div class="plate-num">03</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Work</span>
-      </div>
-    </div>
-    <div class="decisions">
-      <div class="decision">
-        <span class="decision-num">Decision 01</span>
-        <h3>Prototyping inside the workshop week, not after it</h3>
-        <p>Prototyping during the workshop was the plan from the start, even when concepting started later than we expected and squeezed the build into a day and a half.</p>
-        <p class="alt">Considered instead: designing after the workshop.</p>
-        <p>DISCO needed work it could see, so the team could align on the solution and on the story of the big bet. It also had to be ready for the final day: DISCO had set up interviews with real users, promising them new concepts to give feedback on, and we wanted that validation to show we were heading in the right direction.</p>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 02</span>
-        <h3>Clickable prototypes in Claude Code instead of static Figma screens</h3>
-        <p>I turned the Figma designs into working, clickable prototypes in Claude Code.</p>
-        <p class="alt">Considered instead: static Figma screens.</p>
-        <p>Each concept involved several flows, and shown as static screens, they would have been hard for the users we tested with to follow and understand what they were looking at at any given moment. Getting each concept into a working, clickable prototype cost a lot of time. We traded that time for clearer communication, both within our mixed SeeSaw Labs and DISCO team and with the users we tested with.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/static-vs-clickable.svg" alt="Recreated low-fidelity comparison. Left: static screens with no connection between them and question marks in the gaps. Right: the same screens linked by arrows into two labeled flows, Flow 1 and Flow 2.">
-        <div class="caption">Low-fidelity comparison, recreated for this case study. Not an original project artifact.</div>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 03</span>
-        <h3>Converging the concepts instead of picking one</h3>
-        <p>There wasn't a clean choice between concept A and concept B.</p>
-        <p class="alt">Considered instead: picking one of the prototyped concepts.</p>
-        <p>What worked best, or proved most valuable, was spread across the concepts. So the team took those pieces and worked out how to make them work together, and that became a completely new concept: a platform with more segmented feature sets that can still share information with each other when it makes sense to use what's in one feature in another.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/concept-convergence.svg" alt="Recreated concept diagram: five boxes, Concept 1 to Concept 5, each passing its strongest piece into one platform, drawn as separate feature sets linked by dotted lines labeled shares information when it makes sense.">
-        <div class="caption">Concept diagram, recreated for this case study. Not an original project artifact; the number of feature sets is illustrative.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 04 — THE OUTCOME ============ -->
-  <section class="plate" id="outcome">
-    <div class="plate-head">
-      <div class="plate-num">04</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Outcome</span>
-      </div>
-    </div>
-
-    <p class="pullquote">"DISCO's board approved additional funding for the workshop's concept."</p>
-
-    <div class="statgrid">
-      <div class="stat">
-        <span class="num">Board-approved funding</span>
-        <span class="lbl">DISCO's Chief Product Officer took our handoff to the board and secured additional funding; the concept is now in build for a 2027 release</span>
-      </div>
-    </div>
-
-    <div class="plate-body">
-      <p>DISCO's Chief Product Officer presented our handoff deliverables to the board in a very successful meeting and secured approval for additional funding. DISCO is now building the concept in-house, and it's already well into a marketing campaign, commercials included, to build excitement ahead of a 2027 release.</p>
-      <p>There's no metric; the product hasn't released yet.</p>
-    </div>
-  </section>
-
+<section class="sec"><b class="k">What I would change</b><h2>The all-nighter was a planning miss</h2>
+<p>Concepting started later than planned and the build absorbed the difference. Next time I would fix a concept freeze time on the schedule, build a shared component kit before the week starts, and cut to three or four concepts if the freeze slips.</p>
+</section>
+<p class="note">Tables and diagrams were made for this case study. DISCO’s concept is unreleased, so its specifics are left out.</p>
 </main>
 
-<!-- ============ PREV / NEXT + BACK ============ -->
-<!-- Mirrors rendevor/index.html: a single back-link for now. Restore the
-     two-link prev/next pattern from case-study-template.html once the
-     case studies link to each other. -->
 <div class="wrap">
-  <div class="nextnav">
-    <a href="/#work">← All case studies</a>
-  </div>
-  <div class="colophon">
-    <span>Tyler Entingh · Case Studies · tylerentingh.com</span>
-  </div>
+<div class="nextnav"><a href="/#work">← All case studies</a></div>
+<div class="colophon"><span>Tyler Entingh · Case Studies · tylerentingh.com</span></div>
 </div>
 
 </body>

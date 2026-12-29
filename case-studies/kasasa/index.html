@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kasasa: Unifying a Fragmented Sales Demo into One Cohesive Experience — Case Study — Tyler Entingh</title>
+<title>Kasasa: One Connected Demo for Four Products — Case Study — Tyler Entingh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -233,8 +233,9 @@
   .nextnav a:hover, .nextnav a:focus-visible{color:var(--rust-dark);}
   .nextnav .to{display:block; font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ink); margin-top:6px; text-transform:none; letter-spacing:0;}
 </style>
+<link rel="stylesheet" href="../components.css">
 </head>
-<body>
+<body class="t-teal">
 
 <div class="indexbar">
   <div class="indexbar-inner">
@@ -243,223 +244,65 @@
   </div>
 </div>
 
-<!-- ============ COVER / AT-A-GLANCE ============ -->
 <header class="cover">
-  <div class="cover-inner">
-    <p class="eyebrow">Case Study</p>
-
-    <h1>Kasasa: Unifying a Fragmented Sales Demo into One Cohesive Experience</h1>
-
-    <p class="position">One demo for Kasasa's product suite, sales-led or self-guided, with data that carries across every product.</p>
-
-    <div class="meta-strip">
-      <div class="meta-cell">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">Senior Designer &amp; Project Lead</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Timeline</span>
-        <span class="meta-value">8 weeks</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Team</span>
-        <span class="meta-value">Senior Designer &amp; Project Lead (me), 1 Designer, 2 Developers</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Tools</span>
-        <span class="meta-value">Figma, Figma Make, Claude Code</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Company</span>
-        <span class="meta-value">SeeSaw Labs</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Outcome</span>
-        <span class="meta-value">4 products in one connected demo, rolled out to Kasasa's sales team</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Wave motif — signature graphic, use once per page. The final-state
-       screenshot lives in Plate 00 below, not up here, so this motif is
-       the only visual in the cover. -->
-  <div class="cover-wave" aria-hidden="true">
-    <svg viewBox="0 25 1200 275" preserveAspectRatio="none">
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="butt"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--rust)" stroke-width="30" stroke-linecap="butt" transform="translate(0,24)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--gold)" stroke-width="30" stroke-linecap="butt" transform="translate(0,48)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--paper-3)" stroke-width="30" stroke-linecap="butt" transform="translate(0,72)"/>
-    </svg>
-  </div>
+<div class="cover-inner">
+<p class="eyebrow">Case study · Sales enablement</p>
+<h1>Kasasa: One Connected Demo for Four Products</h1>
+<p class="position">A connected product demo that a salesperson can lead or a prospect can explore.</p>
+<div class="skim"><div><b>The problem</b><span>Separate demo tools forced salespeople to configure each one and never leave the script.</span></div><div><b>My call</b><span>One demo with shared data, clear wayfinding and two user perspectives.</span></div><div><b>The result</b><span>Four products connected and rolled out to sales.</span></div></div>
+<div class="meta-strip">
+<div class="meta-cell"><span class="meta-label">Role</span><span class="meta-value">Senior Designer &amp; Project Lead</span></div>
+<div class="meta-cell"><span class="meta-label">Timeline</span><span class="meta-value">8 weeks</span></div>
+<div class="meta-cell"><span class="meta-label">Team</span><span class="meta-value">Me, 1 Designer, 2 Developers</span></div>
+<div class="meta-cell"><span class="meta-label">Tools</span><span class="meta-value">Figma, Figma Make, Claude Code</span></div>
+<div class="meta-cell"><span class="meta-label">Company</span><span class="meta-value">SeeSaw Labs</span></div>
+<div class="meta-cell"><span class="meta-label">Year</span><span class="meta-value">2026</span></div>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+</div>
 </header>
 
 <main class="wrap">
+<div class="figure phone"><img src="images/surelock-phone.webp" alt="SureLock screen in a phone frame." loading="lazy"><div class="caption">SureLock, one of four products in the finished demo</div></div>
 
-  <!-- ============ 00 — EXECUTIVE SUMMARY ============ -->
-  <section class="plate" id="summary">
-    <div class="plate-head">
-      <div class="plate-num">00</div>
-      <div class="plate-title-group">
-        <span class="kicker">Executive Summary</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>Kasasa's sales demos ran on separate tools that didn't talk to each other, so salespeople configured each one by hand and stuck to a tight script. The organization was under pressure to increase sales, the demo was a major blocker, and Kasasa's product team brought the problem to us. In 8 weeks as Senior Designer &amp; Project Lead, I helped turn it into one demo that works whether a salesperson leads it or someone explores it on their own, guides viewers through every product as a new user or a power user, carries data across the whole platform so a change in one product ripples through the rest, and shows the emails and other collateral that about 8 salespeople told us in testing were missing. It got product and sales on the same page: the demo now ties what Kasasa's products promise to how they behave over time and affect each other, and the sales team met the rollout with incredibly positive feedback.</p>
-    </div>
+<section class="sec"><b class="k">The problem</b><h2>Going off script broke the demo</h2>
+<p>Kasasa’s sales team was under pressure to sell more, and the demo was in the way. Tools for SureLock, Kasasa Cash, Everyday Rewards and Take-Back Loans lived apart, and real workflows meant waiting on documents and sign-offs.</p>
+<div class="compare"><div><b class="k">Before</b><ul><li>Set up each tool separately</li><li>Follow a tight script or it breaks</li><li>Wait for real workflows</li><li>Products seem unrelated</li></ul></div><div><b class="k">After</b><ul><li>One environment</li><li>Go where the conversation goes</li><li>Workflows respond at once</li><li>A change shows up across products</li></ul></div></div>
+<div class="why"><b class="k">Why it mattered</b><p>A buyer’s question is the best moment in a sales call. A scripted demo punishes it.</p></div>
+</section>
 
-    <div class="figure">
-      <img src="images/surelock-phone.webp" alt="A SureLock screen from the finished Kasasa demo: a Freedom Checking + account with Threat Monitoring, Scam Detection with a Start Scanning button, and a Dark Web Monitoring strength score of 3 out of 10.">
-      <div class="caption">SureLock — a screen from the finished demo</div>
-    </div>
-  </section>
+<section class="sec"><b class="k">Structure first</b><h2>Map the paths before drawing screens</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Viewer</th><th scope="col">Led by sales</th><th scope="col">Exploring alone</th></tr></thead><tbody><tr><th scope="row">New user</th><td>Narrated first-time journey</td><td>Guided prompts at each step</td></tr><tr><th scope="row">Power user, years in</th><td>Jump to depth on request</td><td>Free movement with context labels</td></tr></tbody></table></div>
+<p>The hardest part was accounting for every way each viewer could reach each product. The team had to serve both sales-led and self-guided use in one tool, a client requirement that made wayfinding the core design problem.</p>
+</section>
 
-  <!-- ============ 01 — THE SETUP ============ -->
-  <section class="plate" id="setup">
-    <div class="plate-head">
-      <div class="plate-num">01</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Setup</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>Kasasa's sales demos were hard to deliver with consistent messaging, and the tools were the reason. The existing demo tools didn't live in the same environment, and they didn't talk to one another. To run a realistic demo, a salesperson had to configure every tool separately and then follow a very tight script, because going off it would break the demo.</p>
-      <p>Real workflows added another drag. Showing how the software behaved meant sitting through the real-time wait for documents and sign-offs to move through each workflow.</p>
-      <p>The demo had to cover Kasasa's product suite: SureLock, the primary tool, alongside Kasasa Cash, Everyday Rewards, and Take-Back Loans.</p>
-      <p>The request came from Kasasa's product team. The organization was under a lot of pressure to increase sales, and the difficulty of the demo was a major blocker to that. The project ran 8 weeks.</p>
-    </div>
-  </section>
+<section class="sec"><b class="k">Decision 1</b><h2>Always say where you are and whose eyes you’re using</h2>
+<div class="cards"><div class="card"><h3>Where am I?</h3><p>A persistent label for the product and step</p></div><div class="card"><h3>Who am I?</h3><p>A visible switch between new user and power user</p></div><div class="card"><h3>What next?</h3><p>A suggested step that never blocks another path</p></div></div>
+<div class="why"><b class="k">Why it mattered</b><p>A demo viewer has no history with the product. Without context, a perspective switch just looks like the screen changed for no reason.</p></div>
+</section>
 
-  <!-- ============ 02 — THE APPROACH ============ -->
-  <section class="plate" id="approach">
-    <div class="plate-head">
-      <div class="plate-num">02</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Approach</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>It started with a big kickoff: a download of Kasasa's design system, its product suite, and the demo tools the sales team was already using.</p>
-      <p>From there, it was an information architecture problem first. The question was how every product could be reached interchangeably by different types of users. We worked it out in hierarchy and flow diagrams before designing screens. Next, we got together as a team to decide what the navigation would feel like (see Decision 02).</p>
-      <p>We ran internal usability testing with about 8 salespeople, the people who would eventually use the tool to drive conversations and demos. Testing showed we needed to show the collateral users receive at different points in the process, such as the emails sent when certain actions happen. We added those moments to the demo (see Decision 04).</p>
-      <p>Figma held the design system, and we used Figma Make for early prototype concepts. Once the initial concept was validated with a team of Kasasa's stakeholders, we moved all design and development into Claude Code.</p>
-    </div>
+<section class="sec"><b class="k">Decision 2</b><h2>Let one input ripple</h2>
+<ol class="flow"><li><b>Change once</b>For example, an account detail</li><li><b>Shared data</b>One source</li><li><b>Every product</b>Reflects it immediately</li><li><b>Conversation</b>“Here is how these work together”</li></ol>
+<p>Keeping separate mock data per product would have been far easier to build. It would also have hidden the main selling point: the products affect each other.</p>
+</section>
 
-    <div class="figure">
-      <img src="images/hierarchy.svg" alt="Recreated hierarchy diagram: SureLock, the primary tool, at the top, branching to Kasasa Cash, Everyday Rewards, and Take-Back Loans below it.">
-      <div class="caption">Hierarchy diagram, recreated for this case study to illustrate the information architecture work. Not an original project artifact.</div>
-    </div>
+<section class="sec"><b class="k">What testing changed</b><h2>Salespeople asked for the moments between screens</h2>
+<p>Internal testing with about 8 salespeople showed that the demo needed what users actually receive along the way.</p>
+<ol class="flow"><li><b>Action taken</b>In the product</li><li><b>Email sent</b>Now shown in the demo</li><li><b>Document ready</b>Now shown in the demo</li><li><b>Next step</b>Back in the flow</li></ol>
+<div class="why"><b class="k">Why it mattered</b><p>It added complexity late. I took it on because those messages are part of what a bank is buying.</p></div>
+</section>
 
-    <div class="figure">
-      <img src="images/user-type-flow.svg" alt="Recreated perspective diagram: New user on the left and Power user on the right, each connected by identical arrows to the same four products in the middle: SureLock, Kasasa Cash, Everyday Rewards, and Take-Back Loans.">
-      <div class="caption">Perspective diagram, recreated for this case study. Not an original project artifact.</div>
-    </div>
-
-    <div class="pillrow">
-      <span class="pill">Figma</span>
-      <span class="pill">Figma Make</span>
-      <span class="pill">Claude Code</span>
-    </div>
-  </section>
-
-  <!-- ============ 03 — THE WORK (key decisions) ============ -->
-  <section class="plate" id="work">
-    <div class="plate-head">
-      <div class="plate-num">03</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Work</span>
-      </div>
-    </div>
-    <div class="decisions">
-      <div class="decision">
-        <span class="decision-num">Decision 01</span>
-        <h3>One tool for both sales-led and self-guided demos</h3>
-        <p>I designed a single demo with more than one way in: a salesperson can lead it, or someone can discover it and guide themselves.</p>
-        <p class="alt">Considered instead: separate tools for each use case.</p>
-        <p>This was a client constraint. Kasasa's demos also get found and used independently, not only in sales-led conversations, and both use cases had to be served by one tool.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/entry-points.svg" alt="Recreated entry-point map: two doors, Salesperson-led and Self-guided, both open into one demo, which then splits by user type into new user and power user.">
-        <div class="caption">Entry-point map, recreated for this case study. Not an original project artifact.</div>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 02</span>
-        <h3>Navigation that holds the viewer's hand and switches perspective</h3>
-        <p>I designed navigation that always tells the viewer what they're looking at, and that lets them switch between a brand-new user's view and the view of a power user who's been on the platform for a few years.</p>
-        <p class="alt">Considered instead: one fixed perspective with no guidance.</p>
-        <p>People in a demo need context at every moment, and the tool offers different benefits to different user types. This was the hardest part of the project: untangling every way a user could reach each product, seen through the lens of each user type.</p>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 03</span>
-        <h3>Data that persists across the whole platform</h3>
-        <p>I made inputs carry through the entire demo, so a change in one place ripples through every product it touches.</p>
-        <p class="alt">Considered instead: the setup the sales team already had, separate tools configured one at a time that didn't talk to each other.</p>
-        <p>With persisting data, a viewer can see how different inputs affect products across the whole platform. The demo reads and reacts in real time the way Kasasa's actual software would, so a salesperson no longer has to hold to a tight script or wait on real documents and sign-offs to show a workflow.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/data-ripple.svg" alt="Recreated before and after. Before: three separate tools, each configured by hand, with no connection between them. After: one input in SureLock ripples out to Kasasa Cash, Everyday Rewards, and Take-Back Loans.">
-        <div class="caption">Recreated for this case study. Not an original project artifact.</div>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 04</span>
-        <h3>Adding collateral moments after testing, at the cost of complexity</h3>
-        <p>After testing with about 8 salespeople, I added the collateral users receive along the way, such as emails triggered by certain actions, into the demo experience.</p>
-        <p class="alt">Considered instead: the original, simpler plan without those moments.</p>
-        <p>Testing showed the demo needed to show what users actually receive at different points in the process. Adding those moments made the demo more complicated than we originally planned, and we took that on.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/collateral-timeline.svg" alt="Recreated low-fidelity screens on a demo timeline: an action screen, followed by the email it triggers, set apart as its own collateral moment added after testing. Screen text is shown as grey placeholder bars.">
-        <div class="caption">Low-fidelity screens, recreated for this case study. Not an original project artifact.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 04 — THE OUTCOME ============ -->
-  <section class="plate" id="outcome">
-    <div class="plate-head">
-      <div class="plate-num">04</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Outcome</span>
-      </div>
-    </div>
-
-    <p class="pullquote">"It got product and sales on the same page."</p>
-
-    <div class="statgrid">
-      <div class="stat">
-        <span class="num">4 products</span>
-        <span class="lbl">SureLock, Kasasa Cash, Everyday Rewards, and Take-Back Loans in one connected demo, rolled out to Kasasa's sales team</span>
-      </div>
-    </div>
-
-    <div class="plate-body">
-      <p>The demo rolled out to Kasasa's sales team, replacing separately configured tools with one cohesive demo, and the team met it with incredibly positive feedback. It got product and sales on the same page: the sales team can now demonstrate the most important feature sets to clients with a variety of needs, and the demo ties what the products promise to how they behave over time and affect each other.</p>
-      <p>There's no metric. A follow-up to collect measurables was planned for 3 months after launch, and I left the agency before it happened.</p>
-    </div>
-  </section>
-
+<section class="sec"><b class="k">The result</b><h2>Rolled out to the sales team</h2>
+<div class="tiles"><div class="tile"><strong>4</strong><span>Products in one connected demo</span><em>Shipped</em></div><div class="tile"><strong>~8</strong><span>Salespeople in testing</span><em>Research</em></div></div>
+<p>Product and sales now had one account of what the products promise and how they behave. The team’s response at rollout was very positive. A follow-up to measure it was planned at 3 months, after I had left.</p>
+<div class="why"><b class="k">What I would have measured</b><p>Setup time before a call, demos that go off script without breaking, and close rate for reps who use it versus those who don’t.</p></div>
+</section>
+<p class="note">Diagrams, tables and examples on this page were made for this case study to explain the decisions. They are not original project files.</p>
 </main>
 
-<!-- ============ PREV / NEXT + BACK ============ -->
-<!-- Mirrors rendevor/index.html: a single back-link for now. Restore the
-     two-link prev/next pattern from case-study-template.html once the
-     case studies link to each other. -->
 <div class="wrap">
-  <div class="nextnav">
-    <a href="/#work">← All case studies</a>
-  </div>
-  <div class="colophon">
-    <span>Tyler Entingh · Case Studies · tylerentingh.com</span>
-  </div>
+<div class="nextnav"><a href="/#work">← All case studies</a></div>
+<div class="colophon"><span>Tyler Entingh · Case Studies · tylerentingh.com</span></div>
 </div>
 
 </body>

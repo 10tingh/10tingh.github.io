@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EcoProducts: Enhancing eCommerce through Information Architecture — Case Study — Tyler Entingh</title>
+<title>EcoProducts: Rebuilding a Store Around How People Shop — Case Study — Tyler Entingh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -233,8 +233,9 @@
   .nextnav a:hover, .nextnav a:focus-visible{color:var(--rust-dark);}
   .nextnav .to{display:block; font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ink); margin-top:6px; text-transform:none; letter-spacing:0;}
 </style>
+<link rel="stylesheet" href="../components.css">
 </head>
-<body>
+<body class="t-green">
 
 <div class="indexbar">
   <div class="indexbar-inner">
@@ -243,221 +244,66 @@
   </div>
 </div>
 
-<!-- ============ COVER / AT-A-GLANCE ============ -->
 <header class="cover">
-  <div class="cover-inner">
-    <p class="eyebrow">Case Study</p>
-
-    <h1>EcoProducts: Enhancing eCommerce through Information Architecture</h1>
-
-    <p class="position">After a reorganization cost EcoProducts 10% of its conversions, I rebuilt its store's structure around how its customers look for products, and conversions rose 12%.</p>
-
-    <div class="meta-strip">
-      <div class="meta-cell">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">Senior UX Designer</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Timeline</span>
-        <span class="meta-value">About 2 months</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Team</span>
-        <span class="meta-value">Senior UX Designer (me), 1 Designer, 1 Product Manager</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Tools</span>
-        <span class="meta-value">Figma, FigJam, Hotjar, BigCommerce</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Company</span>
-        <span class="meta-value">Slide UX</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Outcome</span>
-        <span class="meta-value">Conversions up 12%, measured 3 months after launch</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Wave motif — signature graphic, use once per page. The final-state
-       screenshot lives in Plate 00 below, not up here, so this motif is
-       the only visual in the cover. -->
-  <div class="cover-wave" aria-hidden="true">
-    <svg viewBox="0 25 1200 275" preserveAspectRatio="none">
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="butt"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--rust)" stroke-width="30" stroke-linecap="butt" transform="translate(0,24)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--gold)" stroke-width="30" stroke-linecap="butt" transform="translate(0,48)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--paper-3)" stroke-width="30" stroke-linecap="butt" transform="translate(0,72)"/>
-    </svg>
-  </div>
+<div class="cover-inner">
+<p class="eyebrow">Case study · Ecommerce IA</p>
+<h1>EcoProducts: Rebuilding a Store Around How People Shop</h1>
+<p class="position">A reorganization cost conversions. Research showed the store was organized around the company, not the customer.</p>
+<div class="skim"><div><b>The problem</b><span>Conversions fell 10% after new products forced a reorganization.</span></div><div><b>My call</b><span>Let card sorts, not internal assumptions, set the structure, and show that lids fit.</span></div><div><b>The result</b><span>Conversions up 12%, three months after launch.</span></div></div>
+<div class="meta-strip">
+<div class="meta-cell"><span class="meta-label">Role</span><span class="meta-value">Senior UX Designer</span></div>
+<div class="meta-cell"><span class="meta-label">Timeline</span><span class="meta-value">About 2 months</span></div>
+<div class="meta-cell"><span class="meta-label">Team</span><span class="meta-value">Me, 1 Designer, 1 Product Manager</span></div>
+<div class="meta-cell"><span class="meta-label">Tools</span><span class="meta-value">Figma, FigJam, Hotjar, BigCommerce</span></div>
+<div class="meta-cell"><span class="meta-label">Company</span><span class="meta-value">Slide UX</span></div>
+<div class="meta-cell"><span class="meta-label">Year</span><span class="meta-value">2025</span></div>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+</div>
 </header>
 
 <main class="wrap">
+<div class="figure"><img src="images/hero%20image.webp" alt="The EcoProducts Shop All page." loading="lazy"><div class="caption">The store’s “Shop All” page</div></div>
 
-  <!-- ============ 00 — EXECUTIVE SUMMARY ============ -->
-  <section class="plate" id="summary">
-    <div class="plate-head">
-      <div class="plate-num">00</div>
-      <div class="plate-title-group">
-        <span class="kicker">Executive Summary</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>After a product expansion forced EcoProducts to reorganize its online store, conversions dropped 10%, and the company came to Slide UX to get back to its baseline. As Senior UX Designer, I owned the information architecture and conversion flow: I watched user sessions, interviewed users, and ran open and closed card sorts to find the gap between where shoppers expected products to be and where they actually lived, then rebuilt the structure around what they told us. Three months after launch, conversions were up 12%, past the baseline EcoProducts had asked us to get back to.</p>
-    </div>
+<section class="sec"><b class="k">The problem</b><h2>More products, and nowhere obvious to put them</h2>
+<p>EcoProducts sells compostable food service products to businesses, including large arenas and conference spaces. A product line expansion forced a new information architecture, and after it went live conversions dropped 10%. The ask was narrow: get back to baseline.</p>
+<div class="why"><b class="k">Why it mattered</b><p>A narrow goal still needed a diagnosis. Rolling back was not possible with the new products, so the question became where shoppers expected them to be.</p></div>
+</section>
 
-    <div class="figure">
-      <img src="images/hero%20image.webp" alt="The EcoProducts store's Shop All page: top navigation with Products, Learn, Company, and Stories, a list of product categories down the left, and category tiles with product photos.">
-      <div class="caption">The EcoProducts store's "Shop All" page</div>
-    </div>
-  </section>
+<section class="sec"><b class="k">Research</b><h2>Three methods, each answering a different question</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Question it answered</th><th scope="col">What it could not tell us</th></tr></thead><tbody><tr><th scope="row">Session review</th><td>Where do people stall or double back?</td><td>Why</td></tr><tr><th scope="row">User interviews</th><td>How do buyers describe what they need?</td><td>Whether a structure works</td></tr><tr><th scope="row">Open card sort</th><td>How would they group and name products?</td><td>Which of our labels hold up</td></tr><tr><th scope="row">Closed card sort</th><td>Do our assumed categories survive contact?</td><td>Behavior on the live site</td></tr></tbody></table></div>
+<ol class="flow"><li><b>Watch</b>Find the stall points</li><li><b>Map</b>Every product, one view</li><li><b>Sort</b>Open, then closed</li><li><b>Restructure</b>In FigJam</li><li><b>Ship and measure</b>At 3 months</li></ol>
+</section>
 
-  <!-- ============ 01 — THE SETUP ============ -->
-  <section class="plate" id="setup">
-    <div class="plate-head">
-      <div class="plate-num">01</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Setup</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>EcoProducts makes compostable, eco-friendly food service products: containers, plates, boxes, utensils, napkins, and to-go materials, with a different product for nearly every use. It's a big company, and it partners with large arenas and conference spaces across the US.</p>
-      <p>The trouble started with growth. EcoProducts expanded its product line, and the new products didn't fit the store's existing structure, so the company reorganized its information architecture to make room for them. After that change went live, conversions dropped 10%.</p>
-      <p>EcoProducts came to Slide UX with that problem and one clear goal: get conversions back to where they were before the reorganization.</p>
-    </div>
-  </section>
+<section class="sec"><b class="k">Decision 1</b><h2>Organize by how buyers look, not how the company files</h2>
+<div class="compare"><div><b class="k">Organized around the catalog</b><ul><li>Groups follow product lines</li><li>Category names we assumed</li><li>Shopper has to know our vocabulary</li></ul></div><div><b class="k">Organized around the task</b><ul><li>Groups follow what buyers sorted together</li><li>Category names taken from buyers’ own words</li><li>Matching pieces sit near each other</li></ul></div></div>
+<div class="why"><b class="k">Why it mattered</b><p>The closed sort was a deliberate test of our own assumptions. Where it disagreed with us, the shopper won, because the assumption-led structure was the thing already failing.</p></div>
+</section>
 
-  <!-- ============ 02 — THE APPROACH ============ -->
-  <section class="plate" id="approach">
-    <div class="plate-head">
-      <div class="plate-num">02</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Approach</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>The project ran about 2 months. I worked with one other designer and a product manager. I owned the information architecture and the conversion flow; the other designer focused on specific product pages, improving how shoppers moved to related products and how they started checkout.</p>
-      <p>The first move was watching. I went through a lot of user sessions in EcoProducts' analytics tool to see where people got stuck. Then I mapped the existing architecture end to end, including every product and where it sat, so we could see the whole store at once instead of one menu at a time.</p>
-      <p>Next came the users themselves. I ran user interviews and card sorting sessions to learn how people would actually organize the products and where they expected to find specific items. I ran the card sorts in two rounds. In the open sort, users grouped the products and wrote their own labels for each group. In the closed sort, they sorted the same products under pre-made labels we had written from our own assumptions, which showed us where those assumptions held and where they didn't.</p>
-      <p>Two findings shaped everything after. Users had their own way of referring to the new line of products, different from what the store called them. And there was a gap between where users expected to find products and where those products actually lived on the site.</p>
-      <p>With the card sort results in hand, I mapped the new architecture in FigJam: new top-level categories, products regrouped, and category names drawn from how users described things.</p>
-    </div>
+<section class="sec"><b class="k">Decision 2</b><h2>Answer “will this lid fit?” before it is asked</h2>
+<ol class="flow"><li><b>Add cups</b>Shopper picks a container</li><li><b>Old path</b>Leave, search lids, compare sizes and counts</li><li><b>Drop-off</b>Uncertainty ends the order</li><li><b>New path</b>Compatible lids shown on the product, marked as fitting</li></ol>
+<p>I set out the compatibility logic as part of the conversion flow, alongside my teammate’s work on how product pages connect to related items. A generic “you may also like” row would have been quicker, and would not have removed the doubt.</p>
+</section>
 
-    <div class="figure">
-      <img src="images/process-timeline.svg" alt="Recreated process timeline over about 2 months, left to right: watch user sessions, map the existing architecture, user interviews, open card sort, closed card sort, and the new architecture in FigJam.">
-      <div class="caption">Process timeline, recreated for this case study. Not an original project artifact.</div>
-    </div>
+<section class="sec"><b class="k">Decision 3</b><h2>When renaming was out of scope, teach search instead</h2>
+<div class="scroll"><table><thead><tr><th scope="col">A buyer may type</th><th scope="col">Store still shows</th><th scope="col">Search now returns</th></tr></thead><tbody><tr><th scope="row">Their everyday name</th><td>EcoProducts’ product name</td><td>The right product</td></tr></tbody></table></div>
+<p>We proposed new names and were told renaming was out of scope. Adding buyers’ words as backend search labels kept the finding without reopening the catalog.</p>
+</section>
 
-    <div class="pillrow">
-      <span class="pill">Figma</span>
-      <span class="pill">FigJam</span>
-      <span class="pill">Hotjar</span>
-      <span class="pill">BigCommerce</span>
-    </div>
-  </section>
+<section class="sec"><b class="k">The result</b><h2>Past baseline</h2>
+<div class="tiles"><div class="tile plan"><strong>-10%</strong><span>After the earlier reorganization</span><em>Starting point</em></div><div class="tile"><strong>+12%</strong><span>Conversions 3 months after launch</span><em>Result</em></div></div>
+<p>The structure and product-page changes launched together, so I can’t split the gain between them or rule out seasonality. To separate them next time, I would release in two steps or hold back a share of traffic.</p>
+</section>
 
-  <!-- ============ 03 — THE WORK (key decisions) ============ -->
-  <section class="plate" id="work">
-    <div class="plate-head">
-      <div class="plate-num">03</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Work</span>
-      </div>
-    </div>
-    <div class="decisions">
-      <div class="decision">
-        <span class="decision-num">Decision 01</span>
-        <h3>Let the card sorts, not our assumptions, set the new structure</h3>
-        <p>Rebuilt the categories and their names from what users did in the open and closed card sorts, instead of from the labels we had assumed would work.</p>
-        <p>The closed sort was a direct test of those assumptions, and it showed a gap between where users expected products and where they actually were. The structure that had cost EcoProducts 10% of its conversions had been organized around how the company thought about its products; the new one is organized around how its customers look for them.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/card-sorts.svg" alt="Recreated side-by-side of the two card sorts with blank grey cards. Left, the open card sort: users write their own labels for each group. Right, the closed card sort: users sort the same cards under pre-made labels.">
-        <div class="caption">Open and closed card sorts, recreated for this case study. Not an original project artifact; blank cards stand in for the products.</div>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 02</span>
-        <h3>Show shoppers that recommended products fit, so they don't leave to check</h3>
-        <p>Grouped related products the way users actually shopped and built logic to show that the recommended items were compatible, rather than leaving shoppers to find and verify matching pieces on their own.</p>
-        <p>This was the biggest change to the product pages. A common pattern: a shopper adds cups or soup containers, then has to separately find lids and make sure the sizes and quantities line up. People were dropping off after spending time trying to confirm the lids fit what they were buying. Now the recommended products show they're compatible, so shoppers can add them right there without going anywhere else on the site.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/compatible-lid.svg" alt="Recreated product card for a cup, with a recommended lid beside it marked compatible. Each has its own add button. Grey blocks stand in for the photos.">
-        <div class="caption">Recommended lid, recreated for this case study. Not an original project artifact; grey blocks stand in for the photos.</div>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 03</span>
-        <h3>Keep users' product names in search when renaming was off the table</h3>
-        <p>The card sorts showed that users called some products by different names than EcoProducts did, so we proposed new names for them. But changing product names outright was out of scope for this eCommerce project.</p>
-        <p>Instead of dropping what we'd learned, we added the users' names to the products as labels on the backend. The store still shows EcoProducts' names, but a shopper who searches for a product by the name they'd use still finds it easily.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/search-label.svg" alt="Recreated diagram: a search for the user's name for a product finds it, because the user's name is attached as a label on the backend while the store still shows EcoProducts' name.">
-        <div class="caption">Backend search labels, recreated for this case study. Not an original project artifact.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 04 — THE OUTCOME ============ -->
-  <section class="plate" id="outcome">
-    <div class="plate-head">
-      <div class="plate-num">04</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Outcome</span>
-      </div>
-    </div>
-
-    <p class="pullquote">"EcoProducts had come to us to recover a 10% drop and get back to baseline; the redesign went past it."</p>
-
-    <div class="statgrid">
-      <div class="stat">
-        <span class="num">12%</span>
-        <span class="lbl">increase in conversions, measured 3 months after launch</span>
-      </div>
-    </div>
-
-    <div class="plate-body">
-      <p>The new architecture and the product-page changes launched together, and three months after launch, conversions were up 12%. EcoProducts had come to us to recover a 10% drop and get back to baseline; the redesign went past it.</p>
-    </div>
-  </section>
-
-  <!-- ============ 05 — THE TAKEAWAY ============ -->
-  <section class="plate" id="takeaway">
-    <div class="plate-head">
-      <div class="plate-num">05</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Takeaway</span>
-      </div>
-    </div>
-    <div class="rulecard">
-      <div class="subhead">What I'd carry forward</div>
-      <p>Talking to users and testing with them early turned up a lot of easy wins, problems that were quietly costing EcoProducts sales. None of the fixes were dramatic: a structure that matched how people looked, lids that clearly fit, a search that knew what customers called things. It was cool to see a few small changes have a big impact on the company.</p>
-    </div>
-  </section>
-
+<section class="sec"><b class="k">What I learned</b><h2>Small, specific fixes did the work</h2>
+<p>A structure that matched how people looked, lids that clearly fit, and a search that knew customers’ words. None was dramatic, and each removed a moment where someone had to stop and check.</p>
+</section>
+<p class="note">Diagrams, tables and examples on this page were made for this case study to explain the decisions. They are not original project files.</p>
 </main>
 
-<!-- ============ PREV / NEXT + BACK ============ -->
-<!-- Mirrors rendevor/index.html: a single back-link for now. Restore the
-     two-link prev/next pattern from case-study-template.html once the
-     case studies link to each other. -->
 <div class="wrap">
-  <div class="nextnav">
-    <a href="/#work">← All case studies</a>
-  </div>
-  <div class="colophon">
-    <span>Tyler Entingh · Case Studies · tylerentingh.com</span>
-  </div>
+<div class="nextnav"><a href="/#work">← All case studies</a></div>
+<div class="colophon"><span>Tyler Entingh · Case Studies · tylerentingh.com</span></div>
 </div>
 
 </body>

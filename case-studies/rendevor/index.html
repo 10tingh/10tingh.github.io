@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rendevor: Audit Center — Case Study — Tyler Entingh</title>
+<title>Rendevor: Making a Black-Box Audit Process Visible — Case Study — Tyler Entingh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -230,8 +230,9 @@
   .nextnav a:hover, .nextnav a:focus-visible{color:var(--rust-dark);}
   .nextnav .to{display:block; font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ink); margin-top:6px; text-transform:none; letter-spacing:0;}
 </style>
+<link rel="stylesheet" href="../components.css">
 </head>
-<body>
+<body class="t-green">
 
 <div class="indexbar">
   <div class="indexbar-inner">
@@ -240,223 +241,65 @@
   </div>
 </div>
 
-<!-- ============ COVER / AT-A-GLANCE ============ -->
 <header class="cover">
-  <div class="cover-inner">
-    <p class="eyebrow">Case Study</p>
-
-    <h1>Rendevor: Audit Center</h1>
-
-    <p class="position">Standardizing a black-box audit process across 70+ facilities, and using AI to kill the paper re-entry problem for good.</p>
-
-    <div class="meta-strip">
-      <div class="meta-cell">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">Lead Product Designer &amp; Product Manager</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Timeline</span>
-        <span class="meta-value">8 months</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Team</span>
-        <span class="meta-value">Product Designer &amp; PM (me), 2 Engineers</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Tools</span>
-        <span class="meta-value">Figma, Claude Code, Excel, Anthropic API</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Wave motif — signature graphic, use once per page. The final-state
-       screenshot lives in Plate 00 below, not up here, so this motif is
-       the only visual in the cover. -->
-  <div class="cover-wave" aria-hidden="true">
-    <svg viewBox="0 25 1200 275" preserveAspectRatio="none">
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="butt"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--rust)" stroke-width="30" stroke-linecap="butt" transform="translate(0,24)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--gold)" stroke-width="30" stroke-linecap="butt" transform="translate(0,48)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--paper-3)" stroke-width="30" stroke-linecap="butt" transform="translate(0,72)"/>
-    </svg>
-  </div>
+<div class="cover-inner">
+<p class="eyebrow">Case study · Operations platform</p>
+<h1>Rendevor: Making a Black-Box Audit Process Visible</h1>
+<p class="position">One audit workflow for 70+ dialysis facilities, including the ones where paper is the only option.</p>
+<div class="skim"><div><b>The problem</b><span>No one could say where an audit was, who held it, or what was blocking it.</span></div><div><b>My call</b><span>Standardize the process first, then let it run on a device, in Excel or on paper.</span></div><div><b>The result</b><span>80% less manual audit entry, and status visible for every facility.</span></div></div>
+<div class="meta-strip">
+<div class="meta-cell"><span class="meta-label">Role</span><span class="meta-value">Lead Product Designer &amp; Product Manager</span></div>
+<div class="meta-cell"><span class="meta-label">Timeline</span><span class="meta-value">8 months</span></div>
+<div class="meta-cell"><span class="meta-label">Team</span><span class="meta-value">Me, 2 Engineers</span></div>
+<div class="meta-cell"><span class="meta-label">Tools</span><span class="meta-value">Figma, Claude Code, Excel, Anthropic API</span></div>
+<div class="meta-cell"><span class="meta-label">Company</span><span class="meta-value">SeeSaw Labs</span></div>
+<div class="meta-cell"><span class="meta-label">Year</span><span class="meta-value">2026</span></div>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+</div>
 </header>
 
 <main class="wrap">
+<div class="figure"><img src="images/final-state.png" alt="Audit Center showing an audit in progress." loading="lazy"><div class="caption">Audit Center: an audit in progress</div></div>
 
-  <!-- ============ 00 — EXECUTIVE SUMMARY ============ -->
-  <!-- Write this section LAST, after 00-05 are drafted and you know how
-       the story actually ends. It's the distilled narrative — problem,
-       approach, and outcome in miniature — plus a screenshot of the
-       finished, shipped state. This is what a skimming reader sees first. -->
-  <section class="plate" id="summary">
-    <div class="plate-head">
-      <div class="plate-num">00</div>
-      <div class="plate-title-group">
-        <span class="kicker">Executive Summary</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>Rendevor's audit process was a black box: audits moved through delegations and sign-offs that nobody in the organization could describe start to finish, across facilities where some staff could use tablets and others were restricted to paper only. I led design and product management on Audit Center, standardizing the process around one workflow that works whether an audit happens on a device, in Excel, or on paper, and closing the loop on paper audits with an AI layer that reads handwritten forms directly instead of forcing staff to re-key them. That layer alone cut manual audit entry by 80%, and gave Rendevor's leadership real visibility into audit status and findings across every facility for the first time.</p>
-    </div>
+<section class="sec"><b class="k">The problem</b><h2>The slow part wasn’t auditing. There was no shared process.</h2>
+<p>Rendevor runs dialysis operations across more than 70 facilities under 4 regional teams, many inside correctional settings. We were asked to find where staff time was being lost. Discovery workshops pointed at audits: every department ran them differently, and nobody could describe one start to finish.</p>
+<div class="compare"><div><b class="k">Before</b><ul><li>Each department had its own method</li><li>Sign-offs moved with no visible status</li><li>Paper audits were retyped into spreadsheets</li><li>Leadership had no view across facilities</li></ul></div><div><b class="k">After</b><ul><li>One audit taxonomy and workflow</li><li>Status, owner and next step on every audit</li><li>Photos of paper audits are read automatically</li><li>Findings comparable across teams and sites</li></ul></div></div>
+<div class="why"><b class="k">Why it mattered</b><p>If I had accepted the brief as “audits are slow,” I would have shipped faster versions of several broken processes. Mapping the work first is what showed that standardizing was the product.</p></div>
+</section>
 
-    <div class="figure">
-      <img src="images/final-state.png" alt="Audit Center's digital audit view, showing a BioMed audit in progress with section tabs, Yes/No/N/A questions, and Print PDF, Upload Paper Audit, and Proceed actions.">
-      <div class="caption">Audit Center — an audit in progress, digital format</div>
-    </div>
-  </section>
+<section class="sec"><b class="k">Process</b><h2>Each step was there to remove a specific risk</h2>
+<ol class="flow"><li><b>Workshops</b>So leadership and staff saw the same map</li><li><b>1:1 interviews</b>To hear the real process, not the official one</li><li><b>Wireframes</b>To argue about flow before visuals</li><li><b>Usability tests</b>To catch failures while cheap</li><li><b>Coded prototype</b>To test real input and states</li><li><b>MVP, then releases</b>Core audit path first</li></ol>
+<div class="shots"><div class="figure"><img src="images/wireframe-audit-setup.png" alt="Wireframe for choosing how to start an audit." loading="lazy"><div class="caption">Choosing how to start</div></div><div class="figure"><img src="images/wireframe-conduct-audit.png" alt="Wireframe for conducting an audit." loading="lazy"><div class="caption">Conducting the audit</div></div></div>
+</section>
 
-  <!-- ============ 01 — THE SETUP ============ -->
-  <section class="plate" id="setup">
-    <div class="plate-head">
-      <div class="plate-num">01</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Setup</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>Rendevor runs dialysis operations across more than 70 facilities nationwide, managed by 4 regional teams, many inside correctional settings, and needed a way to see where their internal processes were losing time and money. The project started as a discovery workshop with the client to map operations end to end and find either a bottleneck or an opportunity to free up staff time.</p>
-      <p>That workshop surfaced the audit process as a black box. Nobody in the organization could describe it start to finish. Audits moved through a maze of delegations and sign-offs with no visibility into status: was a given audit in review, and with whom? What was needed to move it forward? Was it stalled in a remediation step waiting on a corrective action, and had that action actually been verified before the audit moved on? No one could answer those questions with confidence.</p>
-      <p>Underneath that was a bigger problem: there was no formalized audit process to begin with. Each department ran audits its own way.</p>
-    </div>
-  </section>
+<section class="sec"><b class="k">The workflow</b><h2>Every audit has one state and one owner</h2>
+<ol class="flow"><li><b>Draft</b>Auditor completes it, any format</li><li><b>Review</b>Reviewer checks findings</li><li><b>Remediation</b>Owner takes corrective action</li><li><b>Verified</b>Someone confirms the fix happened</li><li><b>Closed</b>Visible to leadership</li></ol>
+<div class="why"><b class="k">Why it mattered</b><p>“Verified” is separate from “done” on purpose. A corrective action nobody checks is the gap an oversight body finds.</p></div>
+</section>
 
-  <!-- ============ 02 — THE APPROACH ============ -->
-  <section class="plate" id="approach">
-    <div class="plate-head">
-      <div class="plate-num">02</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Approach</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>Ran a series of workshops to map every user, workflow, and audit state across the organization. Followed that with one-on-one interviews across departments and regions, talking to both frontline users and subject matter experts, to pull out the actual process each group followed, define requirements, and identify practices worth standardizing company-wide.</p>
-      <p>Two constraints shaped the design from there. First, the facilities themselves: because audits happen in correctional settings, device access varies by site. Some allow tablets and electronics, others restrict staff to paper only. Second, the paper workflow itself was generating rework: staff printed an Excel audit template, filled it out by hand, then re-typed it into a spreadsheet before the audit could move to its next step. Slow, and it introduced errors every time data got re-entered.</p>
-      <p>Designed and validated the solution in stages: low-fidelity wireframes, user validation testing, then high-fidelity Figma screens for usability testing. From there, instead of handing off static screens, I built a working prototype directly in Claude Code, then led the development team through the build, an MVP launch, and subsequent releases that expanded functionality across the organization.</p>
-    </div>
+<section class="sec"><b class="k">Decision 1</b><h2>Meet the facility where it is</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Option</th><th scope="col">Works where devices are banned?</th><th scope="col">One data model?</th><th scope="col">Verdict</th></tr></thead><tbody><tr><th scope="row">Digital only</th><td>No</td><td>Yes</td><td>Excluded the sites that needed help most</td></tr><tr><th scope="row">Separate paper and digital tools</th><td>Yes</td><td>No</td><td>Two processes again</td></tr><tr class="on"><th scope="row">One format, three input modes</th><td>Yes</td><td>Yes</td><td>Chosen</td></tr></tbody></table></div>
+<div class="figure"><img src="images/decision-01-audit-modes.png" alt="Screen for starting an audit digitally, in Excel or on paper." loading="lazy"><div class="caption">Digital, Excel or paper, one system</div></div>
+</section>
 
-    <div class="figure">
-      <img src="images/wireframe-audit-setup.png" alt="Early low-fidelity wireframe of the audit setup screen: three format options, an upload dropzone, and basic action buttons, no visual design applied yet.">
-      <div class="caption">Low-fidelity wireframe — choosing how to start an audit</div>
-    </div>
+<section class="sec"><b class="k">Decision 2</b><h2>Use AI for the retyping, keep people responsible for the answers</h2>
+<ol class="flow"><li><b>Photo or scan</b>Staff upload the completed form</li><li><b>Read</b>Handwriting is read with the Anthropic API</li><li><b>Review</b>A person checks the answers against the form</li><li><b>Save</b>Only confirmed answers enter the record</li></ol>
+<p>In a compliance record a “No” read as “Yes” is worse than slow typing, so the reading step is a draft, not the record. A fillable PDF was the alternative, but it still assumes a device at the point of audit.</p>
+<div class="figure"><img src="images/decision-02-ocr-upload.png" alt="Uploading a completed paper audit." loading="lazy"><div class="caption">Uploading a paper audit</div></div>
+</section>
 
-    <div class="figure">
-      <img src="images/wireframe-conduct-audit.png" alt="Early low-fidelity wireframe of the audit-taking screen: section tabs, a sidebar, and repeated Yes/No/N/A question rows, no visual design applied yet.">
-      <div class="caption">Low-fidelity wireframe — conducting an audit</div>
-    </div>
-
-    <div class="pillrow">
-      <span class="pill">Discovery workshops</span>
-      <span class="pill">User interviews</span>
-      <span class="pill">Figma</span>
-      <span class="pill">Usability testing</span>
-      <span class="pill">Claude Code</span>
-      <span class="pill">Anthropic API</span>
-    </div>
-  </section>
-
-  <!-- ============ 03 — THE WORK (key decisions) ============ -->
-  <section class="plate" id="work">
-    <div class="plate-head">
-      <div class="plate-num">03</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Work</span>
-      </div>
-    </div>
-    <div class="decisions">
-      <div class="decision">
-        <span class="decision-num">Decision 01</span>
-        <h3>One audit format, three input modes</h3>
-        <p>Built a single audit format that works whether staff are on a device, in Excel, or on paper, instead of mandating one digital-only tool across every facility.</p>
-        <p class="alt">Considered instead: standardizing on a single digital workflow. That wasn't viable given the facility restrictions on electronics, so the format had to flex to the environment rather than assume it away.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/decision-01-audit-modes.png" alt="The Start New Audit screen, showing Digital Audit, Excel Audit, and Paper Audit as parallel options, plus a drop zone to upload a completed audit.">
-        <div class="caption">Starting an audit — digital, Excel, or paper, same system either way</div>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 02</span>
-        <h3>OCR instead of accepting the double-entry workflow</h3>
-        <p>Added a handwriting-recognition layer, built on the Anthropic API, so paper-only sites could upload a photo or scan of a completed audit instead of re-keying it into a spreadsheet by hand.</p>
-        <p class="alt">Considered instead: leaving paper-based facilities on the manual re-entry process as an accepted limitation. That would have kept the slowest, most error-prone part of the workflow in place for exactly the sites least able to absorb it.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/decision-02-ocr-upload.png" alt="The Upload Paper Audit flow: facility, auditor, and period fields, then a drag-and-drop area accepting a PDF, page images, or an Excel file.">
-        <div class="caption">Uploading a completed paper audit for automatic processing</div>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 03</span>
-        <h3>One standardized workflow, not eight digitized ones</h3>
-        <p>Defined a single audit taxonomy and workflow, built from the cross-department research, rather than digitizing each department's existing (and inconsistent) process as-is.</p>
-        <p class="alt">Considered instead: building the tool around each department's current process to minimize change management. That would have preserved the black box in digital form. The actual problem was the absence of a shared process, so the design had to fix that first.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 04 — THE OUTCOME ============ -->
-  <section class="plate" id="outcome">
-    <div class="plate-head">
-      <div class="plate-num">04</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Outcome</span>
-      </div>
-    </div>
-
-    <p class="pullquote">"AI handwriting recognition cut manual audit entry by 80%."</p>
-
-    <div class="statgrid">
-      <div class="stat">
-        <span class="num">80%</span>
-        <span class="lbl">Reduction in manual audit entry</span>
-      </div>
-    </div>
-
-    <div class="plate-body">
-      <p>Rendevor got its first fully transparent, end-to-end audit system: every audit's status, owner, and next step are now visible as it moves through review and remediation. That transparency directly reduced their regulatory risk with health and government oversight bodies. Leadership also got, for the first time, real data on audit findings across teams and facilities, enough to spot patterns and make informed decisions at the C-level instead of guessing.</p>
-    </div>
-
-    <div class="figure">
-      <img src="images/outcome-paper-audit.jpg" alt="A completed BioMed Audit v1 paper form, hand-filled with checkmarks and margin notes at a facility that still audits on paper.">
-      <div class="caption">A real paper audit — the exact kind of document the handwriting-recognition layer now reads automatically instead of someone re-keying it by hand</div>
-    </div>
-  </section>
-
-  <!-- ============ 05 — THE TAKEAWAY (optional) ============ -->
-  <!-- Delete this whole <section> if it doesn't earn its place. -->
-  <section class="plate" id="takeaway">
-    <div class="plate-head">
-      <div class="plate-num">05</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Takeaway</span>
-      </div>
-    </div>
-    <div class="rulecard">
-      <div class="subhead">What I'd carry forward</div>
-      <p>The workshop-first approach is what actually found the real problem. If the project had started from "audits are slow, build a faster audit tool," it likely would have shipped a faster version of eight different broken processes. Starting from operational discovery instead of a stated solution is what surfaced that the real fix was standardizing a process that didn't exist yet.</p>
-    </div>
-  </section>
-
+<section class="sec"><b class="k">The result</b><h2>Less retyping, and a process leadership can see</h2>
+<div class="tiles"><div class="tile"><strong>80%</strong><span>Less manual audit entry</span><em>Result</em></div><div class="tile"><strong>70+</strong><span>Facilities on one standard process</span><em>Scope</em></div><div class="tile"><strong>3</strong><span>Input modes feeding one record</span><em>Shipped</em></div></div>
+<p>Every audit now shows status, owner and next step through review and remediation. That gives Rendevor a traceable record to show health and government oversight bodies, and gives leadership findings they can compare across sites.</p>
+<div class="why"><b class="k">What I would measure next</b><p>Next I would track days from start to closed, how often reviewers correct the reading, and how many remediations pass verification the first time.</p></div>
+</section>
+<p class="note">Diagrams, tables and examples on this page were made for this case study to explain the decisions. They are not original project files.</p>
 </main>
 
-<!-- ============ PREV / NEXT + BACK ============ -->
-<!-- No other case studies are built yet, so this is a single back-link for
-     now. Once a second one exists, restore the two-link prev/next pattern
-     from case-study-template.html. -->
 <div class="wrap">
-  <div class="nextnav">
-    <a href="/#work">← All case studies</a>
-  </div>
-  <div class="colophon">
-    <span>Tyler Entingh · Case Studies · tylerentingh.com</span>
-  </div>
+<div class="nextnav"><a href="/#work">← All case studies</a></div>
+<div class="colophon"><span>Tyler Entingh · Case Studies · tylerentingh.com</span></div>
 </div>
 
 </body>

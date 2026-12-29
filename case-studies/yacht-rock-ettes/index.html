@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yacht Rock-ettes: A Site That Books the Bigger Gigs — Case Study — Tyler Entingh</title>
+<title>Yacht Rock-ettes: Designing a Band Site for the Booker — Case Study — Tyler Entingh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -233,8 +233,9 @@
   .nextnav a:hover, .nextnav a:focus-visible{color:var(--rust-dark);}
   .nextnav .to{display:block; font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ink); margin-top:6px; text-transform:none; letter-spacing:0;}
 </style>
+<link rel="stylesheet" href="../components.css">
 </head>
-<body>
+<body class="t-navy">
 
 <div class="indexbar">
   <div class="indexbar-inner">
@@ -243,184 +244,58 @@
   </div>
 </div>
 
-<!-- ============ COVER / AT-A-GLANCE ============ -->
 <header class="cover">
-  <div class="cover-inner">
-    <p class="eyebrow">Case Study</p>
-
-    <h1>Yacht Rock-ettes: A Site That Books the Bigger Gigs</h1>
-
-    <p class="position">A dated site builder page rebuilt to sell a yacht rock band to higher-paying clients.</p>
-
-    <div class="meta-strip">
-      <div class="meta-cell">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">Designer &amp; Developer</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Timeline</span>
-        <span class="meta-value">About 2 weeks</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Team</span>
-        <span class="meta-value">Me and the band</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Tools</span>
-        <span class="meta-value">Claude Code, HTML, CSS, JavaScript, Google Calendar API, Formspree, GitHub Pages</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Company</span>
-        <span class="meta-value">Entingh Ventures, for Yacht Rock-ettes</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Outcome</span>
-        <span class="meta-value">Q4 inquiries up 30% year over year</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Wave motif — signature graphic, use once per page. The final-state
-       screenshot lives in Plate 00 below, not up here, so this motif is
-       the only visual in the cover. -->
-  <div class="cover-wave" aria-hidden="true">
-    <svg viewBox="0 25 1200 275" preserveAspectRatio="none">
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="butt"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--rust)" stroke-width="30" stroke-linecap="butt" transform="translate(0,24)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--gold)" stroke-width="30" stroke-linecap="butt" transform="translate(0,48)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--paper-3)" stroke-width="30" stroke-linecap="butt" transform="translate(0,72)"/>
-    </svg>
-  </div>
+<div class="cover-inner">
+<p class="eyebrow">Case study · Freelance · quick build</p>
+<h1>Yacht Rock-ettes: Designing a Band Site for the Booker</h1>
+<p class="position">Three directions, one that looks like it can headline a corporate gala.</p>
+<div class="skim"><div><b>The problem</b><span>An outdated site undersold a band that wants higher-paying work.</span></div><div><b>My call</b><span>Drop my own flashy concept and let real performance footage do the selling.</span></div><div><b>The result</b><span>Early signal: Q4 site inquiries up 30% on last year, as of late December.</span></div></div>
+<div class="meta-strip">
+<div class="meta-cell"><span class="meta-label">Role</span><span class="meta-value">Designer &amp; Developer</span></div>
+<div class="meta-cell"><span class="meta-label">Timeline</span><span class="meta-value">About 2 weeks</span></div>
+<div class="meta-cell"><span class="meta-label">Team</span><span class="meta-value">Me and the band</span></div>
+<div class="meta-cell"><span class="meta-label">Tools</span><span class="meta-value">Claude Code, HTML/CSS/JS, Google Calendar API, Formspree, GitHub Pages</span></div>
+<div class="meta-cell"><span class="meta-label">Company</span><span class="meta-value">Entingh Ventures</span></div>
+<div class="meta-cell"><span class="meta-label">Year</span><span class="meta-value">2026</span></div>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+</div>
 </header>
 
 <main class="wrap">
+<div class="figure"><img src="images/home.webp" alt="Finished home page with the band logo over performance footage." loading="lazy"><div class="caption">Shipped</div></div>
 
-  <section class="plate" id="summary">
-    <div class="plate-head">
-      <div class="plate-num">00</div>
-      <div class="plate-title-group">
-        <span class="kicker">Executive Summary</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>The Yacht Rock-ettes wanted fewer, better-paying gigs, and their tired website didn't look like a band worth that. I audited it, designed and built a new one-page site around their live footage and their high-end options, and launched it December 1. That month alone lifted their Q4 site inquiries 30% over Q4 2025.</p>
-    </div>
+<section class="sec"><b class="k">The problem</b><h2>The buyer is not the fan</h2>
+<p>The old site builder pages had an empty show list, galleries with no media, a contact form with no message field and a 2018 copyright. The band wanted fewer, better-paying gigs, so I ranked who the page had to convince.</p>
+<ol class="ladder"><li><span>Corporate event bookers: polish and an easy inquiry</span></li><li><span>Private milestone events: proof they are great live</span></li><li><span>Theatres and arts centers: legitimacy and video</span></li><li><span>Festivals and parks: dates and logistics</span></li><li><span>Fans: shows and social links</span></li></ol>
+<div class="why"><b class="k">Why it mattered</b><p>Ranking audiences settled later arguments. When a playful idea and a booker’s confidence conflicted, the booker won.</p></div>
+</section>
 
-    <div class="figure">
-      <img src="images/home.webp" alt="Yacht Rock-ettes home page: the band logo over footage of the singers, with the next show and Book us and Watch our reels buttons.">
-      <div class="caption">The finished home page</div>
-    </div>
-  </section>
+<section class="sec"><b class="k">Three directions</b><h2>I killed my favorite</h2>
+<div class="shots"><div class="figure"><img src="images/concept-bright.webp" alt="First concept with white navigation and a large headline over photography." loading="lazy"><div class="caption">1. Bright marina concept: clear, but read like any event vendor</div></div><div class="figure"><img src="images/concept-3d.webp" alt="Second concept with an animated 3D yacht and island." loading="lazy"><div class="caption">2. Animated 3D scene: fun, but a toy where a band should be</div></div><div class="figure"><img src="images/home.webp" alt="Final dark design with performance footage." loading="lazy"><div class="caption">3. Dark and live: the band is the product</div></div></div>
+<div class="why"><b class="k">Why it mattered</b><p>The 3D scene was the most fun to make and the least useful to a booker. It showed no musicians. Footage of the band playing answers “are they good” in seconds.</p></div>
+</section>
 
-  <section class="plate" id="setup">
-    <div class="plate-head">
-      <div class="plate-num">01</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Setup</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>The old site ran on a website builder: six pages, an empty shows page, gallery sections with no media, a contact form with no message field, and a 2018 copyright in every footer.</p>
-      <p>The band has real musicians, three-part harmonies and an acoustic option, and wanted corporate events, private celebrations, theatres and festivals. The site needed to say premium, not costume act.</p>
-    </div>
-  </section>
+<section class="sec"><b class="k">Booker path</b><h2>Watch, check the date, ask</h2>
+<ol class="flow"><li><b>Watch</b>Full band and acoustic reels</li><li><b>Fit</b>Event types and song list</li><li><b>Availability</b>Shows from the band’s calendar</li><li><b>Inquire</b>Type, date and venue up front</li></ol>
+<div class="shots"><div class="figure"><img src="images/shows.webp" alt="List of upcoming shows." loading="lazy"><div class="caption">Reads the calendar the band already keeps</div></div><div class="figure"><img src="images/book.webp" alt="Booking inquiry form." loading="lazy"><div class="caption">Asks what a quote needs</div></div></div>
+</section>
 
-  <section class="plate" id="approach">
-    <div class="plate-head">
-      <div class="plate-num">02</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Approach</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>I audited the old site page by page and turned the gaps into onboarding questions. Then I wrote a concept brief with the audiences in priority order and built directly in code, so the band could react to the real thing on their phones.</p>
-      <p>Two rounds of client feedback shaped the copy, the hero video, the photos and the testimonials. Before launch I checked phone and desktop, the live inquiry form, search metadata, and redirects from the old addresses.</p>
-    </div>
-  </section>
+<section class="sec"><b class="k">Decision</b><h2>No second system for the band to maintain</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Option</th><th scope="col">Matches the design</th><th scope="col">Extra work for the band</th><th scope="col">Private gigs</th></tr></thead><tbody><tr><th scope="row">Calendar widget</th><td>No</td><td>None</td><td>Hard to control</td></tr><tr><th scope="row">Hand-kept list</th><td>Yes</td><td>Double entry</td><td>Manual</td></tr><tr class="on"><th scope="row">Custom list from their calendar</th><td>Yes</td><td>None</td><td>Shown without venue or details</td></tr></tbody></table></div>
+<p>The old shows page was empty because keeping it current was a separate chore. This removes the chore.</p>
+</section>
 
-  <section class="plate" id="work">
-    <div class="plate-head">
-      <div class="plate-num">03</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Work</span>
-      </div>
-    </div>
-    <div class="decisions">
-      <div class="decision">
-        <span class="decision-num">Decision 01</span>
-        <h3>Dark and cinematic over bright and playful</h3>
-        <p>I rebuilt the look around deep navy, gold and their real stage footage.</p>
-        <p class="alt">Considered instead: the bright white sunset concept and an animated 3D yacht scene I built first.</p>
-        <p>The experiments were fun, but the footage of the band playing sells them better than anything I could draw, and it reads as a premium act.</p>
-      </div>
-
-    <div class="figure">
-      <img src="images/shows.webp" alt="Upcoming shows list with date, venue and city for each performance." loading="lazy">
-      <div class="caption">Shows pulled from the band’s own calendar</div>
-    </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 02</span>
-        <h3>Shows that update themselves</h3>
-        <p>The show list and the “next show” button read the calendar the band already keeps. Private gigs appear without venue or details.</p>
-        <p class="alt">Considered instead: an embedded calendar widget, or a list I update by hand.</p>
-        <p>A custom list matches the design and helps search, and nobody has to do double entry. The old empty shows page was the biggest problem.</p>
-      </div>
-
-    <div class="figure">
-      <img src="images/book.webp" alt="Booking section with a short inquiry form asking for name, email, event type, date and venue." loading="lazy">
-      <div class="caption">The inquiry form</div>
-    </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 03</span>
-        <h3>One page with a clear ask</h3>
-        <p>Six pages became one, with an inquiry form that asks for event type, date and venue.</p>
-        <p class="alt">Considered instead: rebuilding the same page structure with better styling.</p>
-        <p>A booker can watch, check the fit and send an inquiry without hunting.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="plate" id="outcome">
-    <div class="plate-head">
-      <div class="plate-num">04</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Outcome</span>
-      </div>
-    </div>
-    <p class="pullquote">“Look like the premium option.”</p>
-
-    <div class="statgrid">
-      <div class="stat">
-        <span class="num">+30%</span>
-        <span class="lbl">Site inquiries, Q4 2026 vs. Q4 2025, driven by December</span>
-      </div>
-    </div>
-
-    <div class="plate-body">
-      <p>The new site launched December 1, 2026. December alone lifted inquiries through the site for Q4 by 30% compared with Q4 2025.</p>
-      <p>The band also has a shows list that keeps itself current, free hosting, and old links that still land in the right place.</p>
-    </div>
-  </section>
-
+<section class="sec"><b class="k">The result</b><h2>An early signal, not the finish line</h2>
+<div class="tiles"><div class="tile"><strong>+30%</strong><span>Q4 inquiries to late December vs. Q4 2025</span><em>Early result</em></div><div class="tile plan"><strong>Booking value</strong><span>The measure that matches “fewer, better gigs”</span><em>Tracking next</em></div><div class="tile plan"><strong>Corporate share</strong><span>Portion of inquiries from target buyers</span><em>Tracking next</em></div></div>
+<p>December was the first month live and is a busy season for events, so one month is not yet a trend.</p>
+</section>
+<p class="note">Concept screenshots are renders of the earlier builds.</p>
 </main>
 
-<!-- ============ PREV / NEXT + BACK ============ -->
-<!-- Mirrors rendevor/index.html: a single back-link for now. Restore the
-     two-link prev/next pattern from case-study-template.html once the
-     case studies link to each other. -->
 <div class="wrap">
-  <div class="nextnav">
-    <a href="/#work">← All case studies</a>
-  </div>
-  <div class="colophon">
-    <span>Tyler Entingh · Case Studies · tylerentingh.com</span>
-  </div>
+<div class="nextnav"><a href="/#work">← All case studies</a></div>
+<div class="colophon"><span>Tyler Entingh · Case Studies · tylerentingh.com</span></div>
 </div>
 
 </body>

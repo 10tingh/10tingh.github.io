@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CFBDepth.com: Using AI to Make Complex Data Accessible to Everyone — Case Study — Tyler Entingh</title>
+<title>CFBDepth: Letting Fans Ask the Data Instead of Digging Through It — Case Study — Tyler Entingh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -233,8 +233,9 @@
   .nextnav a:hover, .nextnav a:focus-visible{color:var(--rust-dark);}
   .nextnav .to{display:block; font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ink); margin-top:6px; text-transform:none; letter-spacing:0;}
 </style>
+<link rel="stylesheet" href="../components.css">
 </head>
-<body>
+<body class="t-navy">
 
 <div class="indexbar">
   <div class="indexbar-inner">
@@ -243,220 +244,65 @@
   </div>
 </div>
 
-<!-- ============ COVER / AT-A-GLANCE ============ -->
 <header class="cover">
-  <div class="cover-inner">
-    <p class="eyebrow">Case Study</p>
-
-    <h1>CFBDepth.com: Using AI to Make Complex Data Accessible to Everyone</h1>
-
-    <p class="position">An AI chat agent for college football data that remembers each user, plus a licensing API that opened a new revenue stream.</p>
-
-    <div class="meta-strip">
-      <div class="meta-cell">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">Project Lead &amp; Senior Designer</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Timeline</span>
-        <span class="meta-value">About 8 weeks</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Team</span>
-        <span class="meta-value">Project Lead &amp; Senior Designer (me), 2 Engineers</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Tools</span>
-        <span class="meta-value">Figma, Claude Code, Vercel, Railway, Docusaurus</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Company</span>
-        <span class="meta-value">SeeSaw Labs</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Outcome</span>
-        <span class="meta-value">A new revenue stream: a handful of API customers before the final API tool handoff</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Wave motif — signature graphic, use once per page. The final-state
-       screenshot lives in Plate 00 below, not up here, so this motif is
-       the only visual in the cover. -->
-  <div class="cover-wave" aria-hidden="true">
-    <svg viewBox="0 25 1200 275" preserveAspectRatio="none">
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="butt"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--rust)" stroke-width="30" stroke-linecap="butt" transform="translate(0,24)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--gold)" stroke-width="30" stroke-linecap="butt" transform="translate(0,48)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--paper-3)" stroke-width="30" stroke-linecap="butt" transform="translate(0,72)"/>
-    </svg>
-  </div>
+<div class="cover-inner">
+<p class="eyebrow">Case study · AI product</p>
+<h1>CFBDepth: Letting Fans Ask the Data Instead of Digging Through It</h1>
+<p class="position">An AI analyst for college football data, and a new API business the original scope did not include.</p>
+<div class="skim"><div><b>The problem</b><span>Staff could not build every view that fans and bettors wanted.</span></div><div><b>My call</b><span>A conversational analyst with memory, and an API for buyers who want raw access.</span></div><div><b>The result</b><span>Launched before Week 0; new higher-priced users and first API customers.</span></div></div>
+<div class="meta-strip">
+<div class="meta-cell"><span class="meta-label">Role</span><span class="meta-value">Project Lead &amp; Senior Designer</span></div>
+<div class="meta-cell"><span class="meta-label">Timeline</span><span class="meta-value">About 8 weeks</span></div>
+<div class="meta-cell"><span class="meta-label">Team</span><span class="meta-value">Me, 2 Engineers</span></div>
+<div class="meta-cell"><span class="meta-label">Tools</span><span class="meta-value">Figma, Claude Code, Vercel, Railway, Docusaurus</span></div>
+<div class="meta-cell"><span class="meta-label">Company</span><span class="meta-value">SeeSaw Labs</span></div>
+<div class="meta-cell"><span class="meta-label">Year</span><span class="meta-value">2026</span></div>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+</div>
 </header>
 
 <main class="wrap">
+<div class="figure"><img src="images/homepage%20hero.webp" alt="CFBAI chat panel showing picks in a table." loading="lazy"><div class="caption">CFBAI: the final chat panel</div></div>
 
-  <!-- ============ 00 — EXECUTIVE SUMMARY ============ -->
-  <section class="plate" id="summary">
-    <div class="plate-head">
-      <div class="plate-num">00</div>
-      <div class="plate-title-group">
-        <span class="kicker">Executive Summary</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>CFBDepth sold fans, bettors, and subscribers limited access to college football data sheets stripped of their proprietary formulas, and its staff couldn't build every view those users wanted. In about 8 weeks, racing the start of the college football season, I led the project and designed CFBAI, an AI chat agent that lets users ask for the data in plain English: I designed the conversation and the agent's personality, built the chat experience, and gave the agent a memory of each user's teams, data preferences, and betting factors. Alongside it, a data-licensing API added a new kind of customer, the API buyer, and I designed the internal tool that issues and rotates their keys. Both launched before Week 0, bringing in new users at higher price points and a new revenue stream, with a handful of API customers before we handed off the final API tool.</p>
-    </div>
+<section class="sec"><b class="k">The problem</b><h2>Everyone wanted a different cut of the same data</h2>
+<p>CFBDepth sold access to data sheets, with its formulas stripped out before publishing. Fans, bettors and subscribers each wanted different views, more than staff could build, and the season was about to start.</p>
+<div class="compare"><div><b class="k">Another published view</b><ul><li>Answers one question</li><li>Staff build and maintain it</li><li>User adapts to the sheet</li></ul></div><div><b class="k">Ask in plain English</b><ul><li>Answers the question asked</li><li>No new view to build</li><li>The sheet adapts to the user</li></ul></div></div>
+<div class="why"><b class="k">Why it mattered</b><p>Pre-built views scale with staff time. Conversation scales with what users want to ask, which was the thing we couldn’t predict.</p></div>
+</section>
 
-    <div class="figure">
-      <img src="images/homepage%20hero.webp" alt="The finished CFBAI chat panel on CFBDepth.com: a CFBAI, Ask Anything page where the agent answers with a table of picks by game, pick, and line, above a row of suggested prompts, a message box, a model picker, and the user's remaining credits.">
-      <div class="caption">CFBAI — the final chat panel UI</div>
-    </div>
-  </section>
+<section class="sec"><b class="k">Research</b><h2>Three kinds of user, three kinds of answer</h2>
+<div class="scroll"><table><thead><tr><th scope="col">User</th><th scope="col">Comes to find out</th><th scope="col">The agent should</th></tr></thead><tbody><tr><th scope="row">Team fan</th><td>How are my players doing?</td><td>Lead with their team</td></tr><tr><th scope="row">Bettor</th><td>What should I weigh this week?</td><td>Show the factors and take a view</td></tr><tr><th scope="row">Subscriber</th><td>Live stats and trends</td><td>Return clean tables fast</td></tr></tbody></table></div>
+<div class="why"><b class="k">Why it mattered</b><p>Personas here were not a slide. They became what the agent remembers and how it opens.</p></div>
+</section>
 
-  <!-- ============ 01 — THE SETUP ============ -->
-  <section class="plate" id="setup">
-    <div class="plate-head">
-      <div class="plate-num">01</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Setup</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>CFBDepth.com published college football data sheets: live stats and analytics. Users paid for limited access to those sheets, which were stripped of CFBDepth's proprietary formulas before publishing. Those users were fans who wanted updates on their teams' players, bettors, and subscribers.</p>
-      <p>Using the data the way they wanted was a heavy lift. Each user wanted to slice the data differently, and CFBDepth's staff couldn't build all the views it would take to satisfy them.</p>
-      <p>The owner of CFBDepth asked for the project. The deadline was fixed: everything had to be complete before Week 0 of the college football season, because CFBDepth's primary audience, gamblers, would want the tool as soon as games kicked off.</p>
-    </div>
-  </section>
+<section class="sec"><b class="k">The voice</b><h2>An analyst with an opinion</h2>
+<div class="cards"><div class="card"><h3>Do</h3><p>Take a position, say why, show the numbers behind it</p></div><div class="card"><h3>Don’t</h3><p>Hedge everything, or present a lean as a certainty</p></div><div class="card"><h3>Reference</h3><p>A head coach’s authority, modeled on Nick Saban’s public style, as a tone guide and not an impersonation</p></div></div>
+<div class="chat"><p class="me"><b>User</b>Who should I like in the Iowa State game?</p><p><b>CFBAI</b>I’m taking Iowa State and the points. Here is what drives that: health, momentum and how the line compares. It is a lean, not a lock.</p></div>
+<p>The exchange above is illustrative.</p>
+</section>
 
-  <!-- ============ 02 — THE APPROACH ============ -->
-  <section class="plate" id="approach">
-    <div class="plate-head">
-      <div class="plate-num">02</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Approach</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>I was Project Lead &amp; Senior Designer on a team with 2 engineers. I built the agent's chat experience and designed its conversations, and I did some engineering on the agent itself as part of quality assurance. The engineers set up the database and built the API tooling.</p>
-      <p>We started by meeting with CFBDepth's stakeholders and users to identify every user persona: the value each one got from CFBDepth, how they used it, and their goals and motivations. That research fed the conversation design.</p>
-      <p>Next came the agent's personality. We modeled it on head football coach Nick Saban: authoritative, confident, and not afraid to let its opinions be known. Then we architected how conversations should flow, so that every user type got to what interested them most. A model picker in CFBAI let users choose different AI models depending on the type of information they wanted.</p>
-      <p>From there, we built payment into both the tool and the conversation itself. CFBAI runs on a credits system, and we designed how the agent would prompt users to add more to their account or move to a larger plan.</p>
-      <p>Then we built the API tool, an internal tool for issuing API keys to clients (see Decision 03). I designed its UI with Claude Code. Because it was a simple internal tool, we tested it only through internal usability testing.</p>
-      <p>We wrote training materials for both the chat agent and the API tool. A final UI pass brought in CFBDepth's new branding so the agent felt like part of one cohesive experience.</p>
-      <p>Figma was for design, Vercel for hosting, Railway for the database, and Docusaurus for documentation.</p>
-    </div>
+<section class="sec"><b class="k">Decision 1</b><h2>Pay for memory</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Option</th><th scope="col">Experience</th><th scope="col">Cost per session</th><th scope="col">Verdict</th></tr></thead><tbody><tr><th scope="row">No memory</th><td>Re-explain yourself every time</td><td>Lowest</td><td>Feels like a search box</td></tr><tr><th scope="row">Settings the user fills in</th><td>Good if they bother</td><td>Low</td><td>Most won’t</td></tr><tr class="on"><th scope="row">Memory updated after each chat</th><td>Knows your teams, data and betting factors</td><td>An extra model call</td><td>Chosen</td></tr></tbody></table></div>
+<ol class="flow"><li><b>Chat ends</b></li><li><b>Memory updates</b>User type, teams, preferences, factors</li><li><b>Next session</b>Loads it first</li></ol>
+<div class="why"><b class="k">Why it mattered</b><p>We accepted higher running cost and complexity because returning users were the business. A worse, cheaper agent would not be worth paying for.</p></div>
+</section>
 
-    <div class="figure">
-      <img src="images/persona-map.svg" alt="Recreated persona map: CFBDepth's data in the center, connected to three user types. Team fans want updates on their teams' players, bettors want the factors they weigh when betting and making picks, and subscribers want live stats and analytics.">
-      <div class="caption">Persona map, recreated for this case study. Not an original project artifact.</div>
-    </div>
+<section class="sec"><b class="k">Decision 2</b><h2>Sell the data a second way</h2>
+<p>In a weekly check-in the owner and I asked who else would want this data. That led to licensed API keys, scoped as a separate statement of work on the same pre-season deadline. I designed the internal tool: which data streams each client gets, and how to rotate a key when a subscription ends.</p>
+<ol class="flow"><li><b>Client signs</b>Streams chosen</li><li><b>Key issued</b></li><li><b>Usage</b></li><li><b>Subscription ends</b>Rotate the key</li></ol>
+</section>
 
-    <div class="figure">
-      <img src="images/conversation-flow.svg" alt="Recreated conversation flow: one entry point branches by user type into team fans, bettors, and subscribers, each leading to the topics they care about most. An upsell moment is marked on the path, where the agent prompts users to add more to their account or move to a larger plan.">
-      <div class="caption">Conversation flow, recreated for this case study. Not an original project artifact.</div>
-    </div>
-
-    <div class="pillrow">
-      <span class="pill">Figma</span>
-      <span class="pill">Claude Code</span>
-      <span class="pill">Vercel</span>
-      <span class="pill">Railway</span>
-      <span class="pill">Docusaurus</span>
-    </div>
-  </section>
-
-  <!-- ============ 03 — THE WORK (key decisions) ============ -->
-  <section class="plate" id="work">
-    <div class="plate-head">
-      <div class="plate-num">03</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Work</span>
-      </div>
-    </div>
-    <div class="decisions">
-      <div class="decision">
-        <span class="decision-num">Decision 01</span>
-        <h3>A conversation instead of more data views</h3>
-        <p>I put CFBDepth's data behind an AI chat agent, so users could ask for what they wanted in plain English.</p>
-        <p class="alt">Considered instead: what CFBDepth was already doing, having staff build more views of the published sheets.</p>
-        <p>The spectrum of needs and users was too wide for pre-built views to cover. And more and more users are comfortable with language models, so a chat experience gave the brand a modern feel. It took pressure off CFBDepth's staff and let users work with the data directly.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/sheet-vs-chat.svg" alt="Recreated low-fidelity before and after. Before: a published data sheet in grey placeholder rows, with its proprietary formulas column stripped out. After: a chat panel where the user asks in plain English and CFBAI answers from the data.">
-        <div class="caption">Low-fidelity before/after, recreated for this case study. Not an original project artifact.</div>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 02</span>
-        <h3>An agent that remembers, at the cost of an extra call every session</h3>
-        <p>I designed the agent to remember each user: their user type, the teams they support and why, the data they like to examine and how, and the factors they weigh when betting and making picks. After every conversation, the agent updated its memory, and it read that memory back in before starting the next session.</p>
-        <p class="alt">Considered instead: a simpler agent without memory.</p>
-        <p>Memory made the solution more complex, and the extra call it added to every session made it much more expensive to run. We accepted both, because a better experience was the priority for capturing users.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/memory-loop.svg" alt="Recreated memory loop: session ends, then memory is updated with user type, teams, data preferences, and betting factors, then memory is loaded, then the next session starts, and the loop repeats. Loading the memory is marked as an extra call every session.">
-        <div class="caption">Diagram recreated for this case study. Not an original project artifact.</div>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 03</span>
-        <h3>A licensing API the original scope didn't include</h3>
-        <p>The original scope covered only the chat agent. During a weekly check-in, the owner and I talked about who else would want CFBDepth's data and how it could be monetized, and every option led back to distributing API keys.</p>
-        <p class="alt">Considered instead: keeping the data inside CFBDepth's own site and the chat agent, as the original scope did.</p>
-        <p>An API brought in a new type of user, the API buyer, as part of CFBDepth's push to grow the brand. We ran it as a separate statement of work (SOW) alongside the chat agent, inside the same pre-season timeline.</p>
-        <p>The 2 engineers built the API tooling; I designed the UX/UI of the internal tool that generates clients' API keys. It puts front and center which data streams each client gets, and how to rotate keys when a subscription ends.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/api-key-tool.svg" alt="Recreated low-fidelity API key tool: a table of clients, each row with data-stream checkboxes and a subscription status. On the row whose subscription has ended, a Rotate key action is highlighted. Text is shown as grey placeholder bars.">
-        <div class="caption">Low-fidelity screen, recreated for this case study. Not an original project artifact.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 04 — THE OUTCOME ============ -->
-  <section class="plate" id="outcome">
-    <div class="plate-head">
-      <div class="plate-num">04</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Outcome</span>
-      </div>
-    </div>
-
-    <p class="pullquote">"The API opened a new revenue stream."</p>
-
-    <div class="statgrid">
-      <div class="stat">
-        <span class="num">New revenue stream</span>
-        <span class="lbl">A handful of API customers before the final API tool handoff</span>
-      </div>
-    </div>
-
-    <div class="plate-body">
-      <p>The chat agent and the API tool both launched before Week 0, ahead of the season deadline. The chat agent let users pair CFBDepth's many-layered data with the power of AI, and it became the backbone of CFBDepth's initiative to scale up and offer more to its users. It brought in new users at higher price points, and the API opened a new revenue stream: CFBDepth already had a handful of API customers before we handed off the final API tool.</p>
-      <p>There's no hard metric.</p>
-    </div>
-  </section>
-
+<section class="sec"><b class="k">The result</b><h2>Shipped before the first game</h2>
+<div class="tiles"><div class="tile"><strong>Week 0</strong><span>Both products live before the deadline</span><em>Result</em></div><div class="tile"><strong>New tier</strong><span>New users at higher price points</span><em>Result</em></div><div class="tile"><strong>API</strong><span>A handful of customers before final handoff</span><em>New revenue</em></div></div>
+<div class="why"><b class="k">What I would measure next</b><p>To judge the agent itself I would track questions per returning user, answer accuracy against the source data, and how often a conversation leads someone to add credits or upgrade their plan.</p></div>
+</section>
+<p class="note">Diagrams, tables and examples on this page were made for this case study to explain the decisions. They are not original project files.</p>
 </main>
 
-<!-- ============ PREV / NEXT + BACK ============ -->
-<!-- Mirrors rendevor/index.html: a single back-link for now. Restore the
-     two-link prev/next pattern from case-study-template.html once the
-     case studies link to each other. -->
 <div class="wrap">
-  <div class="nextnav">
-    <a href="/#work">← All case studies</a>
-  </div>
-  <div class="colophon">
-    <span>Tyler Entingh · Case Studies · tylerentingh.com</span>
-  </div>
+<div class="nextnav"><a href="/#work">← All case studies</a></div>
+<div class="colophon"><span>Tyler Entingh · Case Studies · tylerentingh.com</span></div>
 </div>
 
 </body>

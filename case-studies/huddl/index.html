@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Huddl: Streamlining REMS Drug Care Through Connected Pharmacy Workflows — Case Study — Tyler Entingh</title>
+<title>Huddl: One Place for High-Risk Prescription Work — Case Study — Tyler Entingh</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -233,8 +233,9 @@
   .nextnav a:hover, .nextnav a:focus-visible{color:var(--rust-dark);}
   .nextnav .to{display:block; font-family:var(--f-display); font-style:italic; font-size:1.1rem; color:var(--ink); margin-top:6px; text-transform:none; letter-spacing:0;}
 </style>
+<link rel="stylesheet" href="../components.css">
 </head>
-<body>
+<body class="t-teal">
 
 <div class="indexbar">
   <div class="indexbar-inner">
@@ -243,222 +244,62 @@
   </div>
 </div>
 
-<!-- ============ COVER / AT-A-GLANCE ============ -->
 <header class="cover">
-  <div class="cover-inner">
-    <p class="eyebrow">Case Study</p>
-
-    <h1>Huddl: Streamlining REMS Drug Care Through Connected Pharmacy Workflows</h1>
-
-    <p class="position">One app for REMS education, registration, and orders, with in-app chat for patients in place of the phone.</p>
-
-    <div class="meta-strip">
-      <div class="meta-cell">
-        <span class="meta-label">Role</span>
-        <span class="meta-value">Lead Designer</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Timeline</span>
-        <span class="meta-value">8 weeks</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Team</span>
-        <span class="meta-value">Lead Designer (me), 1 PM, 2 Developers</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Tools</span>
-        <span class="meta-value">Figma, Claude Code, TestFlight</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Company</span>
-        <span class="meta-value">SeeSaw Labs + Slide UX</span>
-      </div>
-      <div class="meta-cell">
-        <span class="meta-label">Outcome</span>
-        <span class="meta-value">Up to 80% reduction in administrative hours managing REMS prescriptions</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Wave motif — signature graphic, use once per page. The final-state
-       screenshot lives in Plate 00 below, not up here, so this motif is
-       the only visual in the cover. -->
-  <div class="cover-wave" aria-hidden="true">
-    <svg viewBox="0 25 1200 275" preserveAspectRatio="none">
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--ink)" stroke-width="30" stroke-linecap="butt"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--rust)" stroke-width="30" stroke-linecap="butt" transform="translate(0,24)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--gold)" stroke-width="30" stroke-linecap="butt" transform="translate(0,48)"/>
-      <path d="M -160 100 L 30 100 C 160 100 200 200 350 200 C 500 200 540 50 700 50 C 860 50 900 170 1170 170 L 1380 170"
-            fill="none" stroke="var(--paper-3)" stroke-width="30" stroke-linecap="butt" transform="translate(0,72)"/>
-    </svg>
-  </div>
+<div class="cover-inner">
+<p class="eyebrow">Case study · Healthcare prototype</p>
+<h1>Huddl: One Place for High-Risk Prescription Work</h1>
+<p class="position">Education, registration, orders and patient chat for REMS drugs, taken from interviews to TestFlight.</p>
+<div class="skim"><div><b>The problem</b><span>Pharmacists juggled paperwork, separate portals and phone calls to dispense high-risk drugs.</span></div><div><b>My call</b><span>One app, with scripted chat in place of phone tag.</span></div><div><b>The result</b><span>Prototype testing estimated up to 80% less admin time, and helped win UCSF funding.</span></div></div>
+<div class="meta-strip">
+<div class="meta-cell"><span class="meta-label">Role</span><span class="meta-value">Lead Designer</span></div>
+<div class="meta-cell"><span class="meta-label">Timeline</span><span class="meta-value">8 weeks</span></div>
+<div class="meta-cell"><span class="meta-label">Team</span><span class="meta-value">Me, 1 PM, 2 Developers</span></div>
+<div class="meta-cell"><span class="meta-label">Tools</span><span class="meta-value">Figma, Claude Code, TestFlight</span></div>
+<div class="meta-cell"><span class="meta-label">Company</span><span class="meta-value">SeeSaw Labs + Slide UX</span></div>
+<div class="meta-cell"><span class="meta-label">Year</span><span class="meta-value">2024</span></div>
+</div>
+<div class="stripe" aria-hidden="true"></div>
+</div>
 </header>
 
 <main class="wrap">
+<div class="figure phone"><img src="images/app%20hero.webp" alt="Huddl screens: role selection and a patient health update." loading="lazy"><div class="caption">The TestFlight build: choosing a role, and a patient check-in</div></div>
 
-  <!-- ============ 00 — EXECUTIVE SUMMARY ============ -->
-  <section class="plate" id="summary">
-    <div class="plate-head">
-      <div class="plate-num">00</div>
-      <div class="plate-title-group">
-        <span class="kicker">Executive Summary</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>Before Huddl, getting pharmacists cleared to dispense REMS drugs and keeping patients informed ran across manual paperwork, separate online platforms, and phone calls. In 8 weeks as lead designer, I took Huddl from discovery interviews to a validated prototype on TestFlight: one app for education, registration, and orders, with in-app chat in place of the phone. Measured against existing benchmarks and again in usability testing with live patients, Huddl cut the administrative hours spent managing REMS prescriptions by up to 80%, and the prototype helped Huddl secure funding with the University of California San Francisco.</p>
-    </div>
+<section class="sec"><b class="k">The problem</b><h2>Every step lived somewhere else</h2>
+<p>REMS drugs carry safety rules: a pharmacist must be educated and registered before dispensing them. That work ran across paper, separate online platforms and phone orders, and every patient question meant a call.</p>
+<div class="scroll"><table><thead><tr><th scope="col"></th><th scope="col">Pharmacist</th><th scope="col">Patient</th><th scope="col">Admin</th></tr></thead><tbody><tr><th scope="row">Needs</th><td>Get certified, manage orders</td><td>Renew, ask, confirm delivery</td><td>Keep records complete</td></tr><tr><th scope="row">Friction</th><td>Re-entering data between systems</td><td>Waiting on calls</td><td>Chasing missing steps</td></tr></tbody></table></div>
+</section>
 
-    <div class="figure">
-      <img src="images/app%20hero.webp" alt="The finished Huddl app on TestFlight, shown on two phone screens: a welcome screen asking whether the user is a doctor or a patient, and a patient health-update questionnaire.">
-      <div class="caption">Huddl — the finished app on TestFlight</div>
-    </div>
-  </section>
+<section class="sec"><b class="k">Discovery</b><h2>About 20 people, two themes</h2>
+<p>I interviewed patients, pharmacists and admin staff, and across interviews and testing worked with roughly 20 people including cardiologists. Affinity mapping pointed to two problems.</p>
+<div class="cards"><div class="card"><h3>Speed</h3><p>How might pharmacists finish education, registration and orders in one place?</p></div><div class="card"><h3>Coordination</h3><p>How might pharmacy teams and patients start a conversation easily and get it right?</p></div></div>
+<div class="why"><b class="k">Why it mattered</b><p>Two problem statements kept an 8-week build honest. A feature had to serve one of them to make the first release.</p></div>
+</section>
 
-  <!-- ============ 01 — THE SETUP ============ -->
-  <section class="plate" id="setup">
-    <div class="plate-head">
-      <div class="plate-num">01</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Setup</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>Huddl streamlines how pharmacists get educated and registered to dispense REMS drugs. REMS (Risk Evaluation and Mitigation Strategy) drugs carry special handling protocols, and pharmacists have to be educated and registered before they're allowed to distribute them.</p>
-      <p>Before Huddl, that work ran across lots of independent systems. Some steps were manual paperwork, some meant moving information by hand from one online platform to another, and customer orders were managed over the phone. Nothing tied the steps together.</p>
-      <p>Talking to patients was phone-only too. Pharmacists, physicians, and care teams needed a direct line to patients for prescription renewals, questions, and confirming delivery or pickup, and every one of those conversations meant a call. Calls made it hard to start a conversation at all, and once a call was underway, human error crept into what got said and heard.</p>
-      <p>The client was Huddl itself, a startup. It needed a functional prototype it could validate with users and subject matter experts (SMEs), and then use to raise more funding. The project ran 8 weeks.</p>
-    </div>
-  </section>
+<section class="sec"><b class="k">Scope</b><h2>What made the first release</h2>
+<div class="cards"><div class="card on"><h3>Must</h3><p>Education, registration, order management, and patient chat for renewals and delivery confirmations</p></div><div class="card"><h3>Should</h3><p>Patient health check-ins</p></div><div class="card"><h3>Could</h3><p>Reporting across patients</p></div><div class="card"><h3>Won’t, this round</h3><p>Anything requiring integration with outside pharmacy systems</p></div></div>
+</section>
 
-  <!-- ============ 02 — THE APPROACH ============ -->
-  <section class="plate" id="approach">
-    <div class="plate-head">
-      <div class="plate-num">02</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Approach</span>
-      </div>
-    </div>
-    <div class="plate-body">
-      <p>I started with discovery interviews with three groups: patients, pharmacists, and admin staff. Across those interviews and the prototype testing that came later, I worked with roughly 20 people in all, spanning patients, pharmacists, admin staff, and cardiologists.</p>
-      <p>I sorted what I heard into an affinity diagram, grouping individual insights into larger themes. Two themes stood out:</p>
-      <ul>
-        <li><strong>Speed:</strong> completing the process was slow and inefficient.</li>
-        <li><strong>Coordination:</strong> working together was frustrating for both sides.</li>
-      </ul>
-      <p>I turned each theme into a problem statement:</p>
-      <ol>
-        <li><em>How might we let pharmacists complete REMS education, registration, and order management in one place, so the process stops being slow and inefficient?</em></li>
-        <li><em>How might we make it easy for pharmacy teams and patients to start a conversation and get it right, so coordination stops frustrating both sides?</em></li>
-      </ol>
-      <p>To kick off ideation, I ran a MoSCoW map (sorting features into Must have, Should have, Could have, and Won't have) to define what a minimum viable product (MVP) needed to do to solve both statements.</p>
-      <p>Ideation started with user flow diagrams. From those I mocked up a high-level user flow in Figma and prototyped the whole experience there. Claude Code came in only at the end, to define how the chat would behave: I built the scripts the AI must pass through and started the conversation design in Claude Code, using the REMS educational material and the user flow diagrams as guides to outline each conversation.</p>
-      <p>I validated the prototype with pharmacists, cardiologists, and end users, including usability testing with live patients, then led the 2 developers through launch on TestFlight, Apple's beta-testing platform.</p>
-    </div>
+<section class="sec"><b class="k">Decision 1</b><h2>Scripted chat, not open chat</h2>
+<ol class="flow"><li><b>Patient writes</b></li><li><b>Required script</b>The AI must pass through set steps</li><li><b>Routine</b>Renewal or delivery confirmed</li><li><b>Concern</b>Goes to a person</li></ol>
+<div class="why"><b class="k">Why it mattered</b><p>With high-risk drugs, a free-form assistant that improvises is a safety problem. Scripts built from the REMS education material make each conversation predictable and reviewable.</p></div>
+</section>
 
-    <div class="figure">
-      <img src="images/affinity-themes.svg" alt="Recreated affinity diagram: two dashed clusters of blank sticky notes, labeled Speed (completing the process was slow and inefficient) and Coordination (working together was frustrating for both sides).">
-      <div class="caption">Affinity diagram, recreated for this case study to illustrate the synthesis. Not an original project artifact.</div>
-    </div>
+<section class="sec"><b class="k">Decision 2</b><h2>Settle the flow in Figma before scripting the AI</h2>
+<p>I prototyped the whole experience in Figma and brought in Claude Code only for conversation design. Coding earlier was the alternative, but the tooling was young and our process around it wasn’t settled. Scripts written against a stable flow needed less rework.</p>
+</section>
 
-    <div class="figure">
-      <img src="images/user-flow.svg" alt="Recreated user flow diagram: pharmacist education, then registration, then orders, then patient chat, which branches into prescription renewals, questions, and delivery or pickup.">
-      <div class="caption">User flow diagram, recreated for this case study. Not an original project artifact.</div>
-    </div>
-
-    <div class="pillrow">
-      <span class="pill">Figma</span>
-      <span class="pill">Claude Code</span>
-      <span class="pill">TestFlight</span>
-    </div>
-  </section>
-
-  <!-- ============ 03 — THE WORK (key decisions) ============ -->
-  <section class="plate" id="work">
-    <div class="plate-head">
-      <div class="plate-num">03</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Work</span>
-      </div>
-    </div>
-    <div class="decisions">
-      <div class="decision">
-        <span class="decision-num">Decision 01</span>
-        <h3>One app instead of a chain of independent systems</h3>
-        <p>I centralized REMS education, registration, and order management into Huddl, instead of leaving the process spread across paperwork, separate online platforms, and phone orders.</p>
-        <p>Research named the cost of that spread directly: speed to complete was slow and inefficient. Every step that lived in a different place was another manual handoff.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/lofi-home.svg" alt="Recreated low-fidelity comparison: on the left, the old scattered path from paper form to platform A to platform B to phone; on the right, a grayscale phone wireframe of one Huddl home view with Education, Registration, and Orders tiles side by side.">
-        <div class="caption">Recreated for this case study. Not an original project artifact.</div>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 02</span>
-        <h3>In-app chat instead of phone calls</h3>
-        <p>I moved patient communication (renewals, questions, delivery and pickup confirmations) into chat inside the app, instead of keeping it on the phone.</p>
-        <p>Phone calls created friction just to get a conversation started, and once a call was underway, they left room for human error in what was communicated. Chat took aim at both: there's no call to set up, and each conversation follows scripts the AI must pass through instead of depending on how a call happens to go.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/lofi-chat.svg" alt="Recreated low-fidelity chat screen titled Refill renewal, with alternating message bubbles from the pharmacy team and the patient shown as grey placeholder bars, and a message input at the bottom.">
-        <div class="caption">Low-fidelity screen, recreated for this case study. Not an original project artifact.</div>
-      </div>
-
-      <div class="decision">
-        <span class="decision-num">Decision 03</span>
-        <h3>Prototype in Figma first; bring in Claude Code only for conversation design</h3>
-        <p>I built and prototyped the whole flow in Figma first, and used Claude Code only at the end, to script how the AI chat would behave.</p>
-        <p class="alt">Considered instead: starting the build in code earlier. Claude Code wasn't nearly as mature at that point, and we were still figuring out how to fit it into our existing process, so Figma carried the design and prototyping.</p>
-        <p>What it allowed: the conversation scripts were written against a settled flow, with the user flow diagrams and the REMS educational material as their guides.</p>
-      </div>
-
-      <div class="figure">
-        <img src="images/conversation-script.svg" alt="Recreated conversation script outline: the user flow (education, registration, orders, patient chat) with the patient chat stage expanded into a scripted path of Step 1 through Step 4 that the AI must pass through, guided by the REMS educational material and the user flow diagrams.">
-        <div class="caption">Conversation script outline, recreated for this case study. Not an original project artifact.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 04 — THE OUTCOME ============ -->
-  <section class="plate" id="outcome">
-    <div class="plate-head">
-      <div class="plate-num">04</div>
-      <div class="plate-title-group">
-        <span class="kicker">The Outcome</span>
-      </div>
-    </div>
-
-    <p class="pullquote">"Huddl cut the administrative hours spent managing REMS prescriptions by up to 80%."</p>
-
-    <div class="statgrid">
-      <div class="stat">
-        <span class="num">Up to 80%</span>
-        <span class="lbl">Reduction in administrative hours managing REMS prescriptions, measured against existing benchmarks and in usability testing</span>
-      </div>
-    </div>
-
-    <div class="plate-body">
-      <p>We measured that against existing benchmarks, then again during usability testing with live patients. Validation testing with pharmacists, cardiologists, and end users confirmed the concept addressed real pain points. With the prototype in hand, Huddl secured funding with the University of California San Francisco and kept using the prototype to pitch private investors.</p>
-    </div>
-  </section>
-
+<section class="sec"><b class="k">The result</b><h2>A fundable prototype</h2>
+<div class="tiles"><div class="tile"><strong>Up to 80%</strong><span>Less REMS admin time, estimated from benchmarks and prototype testing</span><em>Estimate</em></div><div class="tile"><strong>UCSF</strong><span>Funding secured with the prototype</span><em>Result</em></div><div class="tile"><strong>~20</strong><span>People involved across interviews and testing</span><em>Research</em></div></div>
+<p>This was a TestFlight prototype, so the time saving is what testing indicated, not savings measured in daily use.</p>
+<div class="why"><b class="k">What I would measure next</b><p>In a pilot I would time the same tasks before and after at one pharmacy, and track how often chat hands off to a person and how fast that person replies.</p></div>
+</section>
+<p class="note">Diagrams, tables and examples on this page were made for this case study to explain the decisions. They are not original project files.</p>
 </main>
 
-<!-- ============ PREV / NEXT + BACK ============ -->
-<!-- Mirrors rendevor/index.html: a single back-link for now. Restore the
-     two-link prev/next pattern from case-study-template.html once the
-     case studies link to each other. -->
 <div class="wrap">
-  <div class="nextnav">
-    <a href="/#work">← All case studies</a>
-  </div>
-  <div class="colophon">
-    <span>Tyler Entingh · Case Studies · tylerentingh.com</span>
-  </div>
+<div class="nextnav"><a href="/#work">← All case studies</a></div>
+<div class="colophon"><span>Tyler Entingh · Case Studies · tylerentingh.com</span></div>
 </div>
 
 </body>
